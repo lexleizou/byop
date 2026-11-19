@@ -111,6 +111,30 @@ func (s *appState) titleBar(c *ui.Context, p palette) {
 	// The whole bar drags the window; the controls inside it take their own
 	// presses first, and the spacers and capsule are explicit handles for the
 	// areas that would otherwise show no hit box.
+	if p.preset == appearancePresetClaude {
+		// P33 extended: Claude Style uses a left-aligned minimalist header
+		// with no capsule background; the title reads directly on the canvas.
+		ui.Row(c).Height(height).FillWidth().Padding(0, rightPadding).DragWindow().
+			AlignItems(ui.Center).Children(func() {
+			ui.Box(c).Width(36).Shrink(0).FillHeight().DragWindow()
+			s.titleBarHeading(c, p)
+			ui.Spacer(c).Grow(1).FillHeight().DragWindow()
+			right := ui.Row(c).Shrink(0).Height(32).Padding(0, 4).Gap(4).AlignItems(ui.Center)
+			right.Children(func() {
+				if s.page == pageChat {
+					s.claudeChatTrajectoryToggle(c, p)
+					s.claudeSettingsButton(c, p)
+				}
+				s.workspaceChangesToggleButton(c, p, s.workspaceChangesOpen, func() {
+					s.toggleWorkspaceChanges()
+				})
+				taskPanelToggleButton(c, p, s.tasksOpen, func() {
+					s.setTasksOpen(!s.tasksOpen)
+				})
+			})
+		})
+		return
+	}
 	ui.Row(c).Height(height).FillWidth().Padding(0, rightPadding).DragWindow().
 		AlignItems(ui.Center).Children(func() {
 		ui.Box(c).Width(36).Shrink(0).FillHeight().DragWindow()
@@ -121,7 +145,6 @@ func (s *appState) titleBar(c *ui.Context, p palette) {
 		capsule := ui.Row(c).Height(36).Padding(0, 12).Radius(12).
 			AlignItems(ui.Center).DragWindow()
 		if p.preset == appearancePresetBoardUI {
-			// P31 §4: BoardUI keeps the capsule opaque with its raised surface.
 			capsuleShadow := ui.RGBA(0, 0, 0, .05)
 			if p.dark {
 				capsuleShadow = ui.RGBA(0, 0, 0, .18)
@@ -416,6 +439,17 @@ func normalizeJAgentNavExpandedWidth(value float32) float32 {
 	return min(max(value, metrics.navMinWidth), metrics.navMaxWidth)
 }
 
+// normalizeClaudeNavExpandedWidth clamps a saved navigation width to the
+// Claude preset's own bounds (200–280, 240 default) instead of BYOP's, so a
+// width chosen on Claude stays inside the widths the Claude layout offers.
+func normalizeClaudeNavExpandedWidth(value float32) float32 {
+	metrics := metricsForAppearancePreset(appearancePresetClaude)
+	if value <= 0 {
+		return metrics.navDefaultWidth
+	}
+	return min(max(value, metrics.navMinWidth), metrics.navMaxWidth)
+}
+
 // navExpandedWidthLimit is the widest the navigation may grow in a window: it
 // leaves chatMinMainWidth for the stage once the shell gaps and the docked task
 // panel take their room, and never narrows the navigation past its minimum.
@@ -534,17 +568,24 @@ func (s *appState) navigation(c *ui.Context, p palette) {
 // the stage, which the pointer drags to resize the expanded navigation.
 func (s *appState) navigationResizeHandle(c *ui.Context, p palette, windowWidth float32) {
 	handle := ui.Box(c).Key("navigation-resize").Absolute().Top(0).Bottom(0).
-		Right(0).Width(p.shellSpacing).Cursor(ui.CursorResizeEW).
+		Right(0).Width(max(p.shellSpacing, 6)).Cursor(ui.CursorResizeEW).
 		Label(text("navigationResize"))
 	// Dragged reports the pointer's move in this frame, so each frame steps
-	// the width from the one the previous frame shows.
+	// the width from the one the previous frame shows. The hit strip never
+	// narrows to zero: even a zero-gap preset like Claude keeps a 6 DIP
+	// pointer target.
 	dx, _, held := handle.Dragged()
 	if held && !s.navResizeDragging {
 		s.navResizeDragging = true
 	}
 	if held {
 		shown := s.navigationWidth(windowWidth)
-		next := normalizeNavExpandedWidth(min(shown+dx, s.navExpandedWidthLimit(windowWidth)))
+		next := min(shown+dx, s.navExpandedWidthLimit(windowWidth))
+		if s.claudePresetActive() {
+			next = normalizeClaudeNavExpandedWidth(next)
+		} else {
+			next = normalizeNavExpandedWidth(next)
+		}
 		if next != shown {
 			s.navWidth = next
 			s.preferences.NavExpandedWidth = next
@@ -595,7 +636,13 @@ func (s *appState) navigationBrandRow(c *ui.Context, p palette) {
 	row.Children(func() {
 		brandMark(c, p, 18)
 		if !collapsed {
-			ui.Text(c, appShort).FontSize(20).FontWeight(650).
+			// P33: under the Claude Style preset the sidebar brand line shows
+			// the user's editable display name; every other preset keeps BYOP.
+			label := appShort
+			if s.claudePresetActive() {
+				label = s.claudeDisplayLabel()
+			}
+			ui.Text(c, label).FontSize(20).FontWeight(650).
 				FixedLineHeight(30).TextColor(p.text).Tooltip(appTitle)
 		}
 	})
@@ -803,6 +850,13 @@ func (s *appState) sessionsNavigation(c *ui.Context, p palette) {
 			s.draggingSessionClear = false
 			s.postUI(func() { s.clearSessionDrag(key) })
 		}()
+		if s.claudePresetActive() {
+			// P33: Claude Style's session search takes the top of the session
+			// list; a live query replaces the grouped list with the matches.
+			if s.claudeSessionSearchSection(c, p) {
+				return
+			}
+		}
 		if len(s.piSessions) == 0 {
 			return
 		}
@@ -1472,9 +1526,8 @@ func (s *appState) main(c *ui.Context, p palette) {
 	reduceTransparency := currentAppearanceReduceTransparency()
 	stageBackground := mainStageBackground(p, dark)
 	card := ui.Column(c).Grow(1).MinWidth(0).MinHeight(0).FillHeight()
-	if p.preset == appearancePresetBoardUI {
-		// P31 §5: the BoardUI chat card is an opaque reading surface with the
-		// preset's radius and no border or shadow.
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
+		// P31 §5; P33: Claude Style's chat card is an opaque reading surface
 		card.Radius(p.mainRadius).Background(p.readingSurface)
 	} else {
 		card.Radius(p.mainRadius).Border(runtimeTokens.Dimension.Border.Value, p.border).

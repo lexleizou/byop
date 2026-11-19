@@ -240,8 +240,9 @@ func (s *appState) chatPage(c *ui.Context, p palette) {
 	s.configureMarkdownV12(c, p)
 	// P32 §5.2: J Agent and BoardUI share the self-drawn floating
 	// conversation whose column follows the window; BYOP keeps Onevra's
-	// floating component with its fixed 720 DIP column.
-	if s.jAgentPresetActive() || s.boardUIPresetActive() {
+	// floating component with its fixed 720 DIP column. The Claude preset
+	// also uses the floating path (P33 Seat B).
+	if s.jAgentPresetActive() || s.boardUIPresetActive() || s.claudePresetActive() {
 		s.floatingChatPage(c, p)
 		return
 	}
@@ -313,10 +314,13 @@ func (s *appState) configureMarkdownV12(c *ui.Context, p palette) {
 	codeColors.Tokens[editor.TokenString] = editor.TokenStyle{Color: p.successText}
 	codeColors.Tokens[editor.TokenComment] = editor.TokenStyle{Color: p.muted}
 	theme.CodeColors = codeColors
-	// P31 §2: links read as text, so on BoardUI they take the accent-text
-	// blue too (MyGo's default binds Link to the accent, which is darker
-	// than the contrast floor on the deep card surfaces).
-	if p.preset == appearancePresetBoardUI {
+	// P31 §2: links read as text, so on BoardUI and Claude they take the
+	// accent-text ink (P33 finding #4): the streaming/process markdown binds
+	// Link to the raw accent otherwise, which is under 4.5:1 on the Claude
+	// white canvas and makes a live answer change colour the moment it settles
+	// into the final view. Claude's accentText is its link blue, so this keeps
+	// the contract consistent across the two render paths.
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
 		theme.Link = p.accentText
 	}
 	tones := p29TonesFor(p)
@@ -485,7 +489,15 @@ func (s *appState) piConnectionAlert(c *ui.Context, p palette) {
 
 func (s *appState) transcript(c *ui.Context) {
 	if len(s.chat) == 0 {
+		if s.claudePresetActive() {
+			s.claudeEmptyHome(c, s.p29Palette(c))
+			return
+		}
 		s.emptyTranscript(c)
+		return
+	}
+	if s.claudePresetActive() && s.claudeTrajectory {
+		s.claudeTrajectoryView(c)
 		return
 	}
 	s.p29Transcript(c)
@@ -1087,7 +1099,13 @@ func (s *appState) chatComposer(c *ui.Context, p palette) {
 					s.composerChoices(c)
 					s.composerTableContextChip(c)
 					if !s.piHUDShowsContextCapacity() {
-						s.composerContextChip(c)
+						// Claude uses its own context chip so the accessory row
+						// opens the Claude stats detail popover (finding #3).
+						if s.claudePresetActive() {
+							s.claudeContextChip(c, p)
+						} else {
+							s.composerContextChip(c)
+						}
 					}
 					if running && strings.TrimSpace(s.composerDraft) != "" {
 						ui.Spacer(c).Grow(1)
@@ -1148,10 +1166,29 @@ func (s *appState) chatComposer(c *ui.Context, p palette) {
 		if result.Stop {
 			s.stopPrompt()
 		}
-		if hudVisible {
+		// Non-Claude presets keep the full composer footer. Claude renders its own
+		// concise stats row below and only appends the unique session-status
+		// signals (git branch / plugin status) the stats row does not already show.
+		if hudVisible && !s.claudePresetActive() {
 			ui.Row(c).Key("pi-hud-row").Label("pi-hud-row").FillWidth().MinWidth(0).Height(20).
 				Padding(0, 0, 0, composerTextInset(p)).AlignItems(ui.Center).
 				Children(func() { s.piHUDFooter(c) })
+		}
+		// Claude preset: bottom stats row (the stats popover anchors to it),
+		// Pi pixel mascot attached to the card's top border, and the in-place
+		// stats popover (P33 extended). Build the row first so the popover's
+		// anchor exists this frame.
+		if s.claudePresetActive() {
+			statsAnchor := s.claudeStatsRow(c, p)
+			if extras := s.piHUDClaudeFooterItems(); len(extras) > 0 {
+				ui.Row(c).Key("pi-hud-row").Label("pi-hud-row").FillWidth().MinWidth(0).Height(20).
+					Padding(0, 0, 0, composerTextInset(p)).AlignItems(ui.Center).
+					Children(func() {
+						s.piHUDItemsRow(c, extras, piHUDItemsLabel(extras), s.piHUDTooltip())
+					})
+			}
+			s.claudeMascot(c, p, s.reducedMotionActive(currentAppearanceReduceMotion()), result.Card)
+			s.claudeStatsPopover(c, p, statsAnchor)
 		}
 	})
 }
@@ -1701,7 +1738,10 @@ func effortSliderFillColor(t *ui.Theme, preset appearancePreset) ui.Color {
 // BoardUI palette reads it in its accent text, the other presets keep the
 // theme accent they always used.
 func thinkingLevelInk(t *ui.Theme, p palette) ui.Color {
-	if p.preset == appearancePresetBoardUI {
+	// BoardUI and Claude both read the current-level word in their accent-text
+	// ink: on Claude the raw accent is terracotta (#d97757), only 3.12:1 on the
+	// white canvas at 12px, while accentText is the link blue (finding #15).
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
 		return p.accentText
 	}
 	return t.Accent
@@ -1871,7 +1911,14 @@ func (s *appState) composerModelControl(c *ui.Context, readOnly bool, families [
 		return
 	}
 	remembered := s.rememberedModelTuplesForSession()
-	options, choices := buildPiModelChoicesForFamilies(families, piModelChoiceState{
+	// P33: honour the accessible order choice, but only for the Claude preset;
+	// the sort is stable over whole families, so grouped context-capacity
+	// variants are never split apart. Other presets keep the incoming order.
+	orderedFamilies := families
+	if s.claudePresetActive() {
+		orderedFamilies = claudeModelSortSortedFamilies(families, s.claudeModelSort)
+	}
+	options, choices := buildPiModelChoicesForFamilies(orderedFamilies, piModelChoiceState{
 		ActiveProvider: s.piModelProvider,
 		ActiveID:       s.piModelID,
 		Remembered:     remembered,

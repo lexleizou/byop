@@ -1660,7 +1660,7 @@
   "@settingsAppearancePresetTitle": {
     "description": "Label for the selectable visual preset."
   },
-  "settingsAppearancePresetDescription": "Use BYOP's material system or the measured J Agent dark appearance.",
+  "settingsAppearancePresetDescription": "Use BYOP's material system, the measured J Agent dark appearance, BoardUI, or Claude Style.",
   "@settingsAppearancePresetDescription": {
     "description": "Description for the selectable visual preset."
   },
@@ -4928,5 +4928,467 @@
   "channelsSaveFailed": "Auto-save failed. Check and retry manually.",
   "@channelsSaveFailed": {
     "description": "Inline error when saving edits fails."
+  },
+  "settingsAppearancePresetClaude": "Claude Style",
+  "@settingsAppearancePresetClaude": {
+    "description": "The Claude Style visual preset from P33: opaque canvas, terracotta accent, narrow sidebar and right-side user bubble."
+  },
+  "claudeSessionSearchLabel": "Search sessions",
+  "@claudeSessionSearchLabel": {
+    "description": "Accessible label of the Claude Style sidebar session search field."
+  },
+  "claudeSessionSearchPlaceholder": "Search",
+  "@claudeSessionSearchPlaceholder": {
+    "description": "Placeholder of the Claude Style sidebar session search field."
+  },
+  "claudeSessionSearchResults": "{count} match",
+  "@claudeSessionSearchResults": {
+    "description": "Counts the sessions the search found; {count} is the number."
+  },
+  "claudeSessionSearchEmpty": "No session matches this search.",
+  "claudeSessionSearchScanning": "Searching session bodies…",
+  "@claudeSessionSearchScanning": {
+    "description": "Shown while the Claude Style search scans the workspace session bodies."
+  },
+  "claudeDisplayNameTitle": "Display name",
+  "@claudeDisplayNameTitle": {
+    "description": "Title of the Claude Style sidebar display-name setting."
+  },
+  "claudeDisplayNameDescription": "The Claude Style sidebar shows this name; empty keeps the built-in Pi brand.",
+  "@claudeDisplayNameDescription": {
+    "description": "Description of the Claude Style display-name setting."
+  },
+  "claudeDisplayNamePlaceholder": "Pi",
+  "@claudeDisplayNamePlaceholder": {
+    "description": "Placeholder of the Claude Style display-name field."
+  },
+  "claudeDisplayNameDefault": "BYOP",
+  "@claudeDisplayNameDefault": {
+    "description": "The built-in brand name the Claude Style sidebar shows without a custom display name."
+  },
+  "claudeWidthTitle": "Conversation width",
+  "@claudeWidthTitle": {
+    "description": "Title of the Claude Style reading-column width setting."
+  },
+  "claudeWidthDescription": "Compact, wide, or adaptive to the window.",
+  "@claudeWidthDescription": {
+    "description": "Description of the Claude Style width setting."
+  },
+  "claudeWidthCompact": "Compact",
+  "@claudeWidthCompact": {
+    "description": "The compact fixed reading column."
+  },
+  "claudeWidthAdaptive": "Adaptive",
+  "@claudeWidthAdaptive": {
+    "description": "The reading column that follows the window up to its ceiling."
+  },
+  "claudeWidthWide": "Wide",
+  "@claudeWidthWide": {
+    "description": "The wide fixed reading column."
+  },
+  "claudeSerifTitle": "Body typeface",
+  "@claudeSerifTitle": {
+    "description": "Title of the Claude Style serif/sans body setting."
+  },
+  "claudeSerifDescription": "Serif or sans-serif conversation body.",
+  "@claudeSerifDescription": {
+    "description": "Description of the Claude Style body typeface setting."
+  },
+  "claudeSerifSans": "Sans-serif",
+  "@claudeSerifSans": {
+    "description": "The sans-serif body choice."
+  },
+  "claudeSerifSerif": "Serif",
+  "@claudeSerifSerif": {
+    "description": "The serif body choice."
+  },
+  "claudePaletteTitle": "Colour palette",
+  "@claudePaletteTitle": {
+    "description": "Title of the Claude Style palette setting."
+  },
+  "claudePaletteDescription": "Six built-in palettes; create, rename, edit and delete your own.",
+  "@claudePaletteDescription": {
+    "description": "Description of the Claude Style palette setting."
+  },
+  "claudePaletteNew": "New palette",
+  "@claudePaletteNew": {
+    "description": "Button that starts a new custom Claude palette."
+  },
+  "claudePaletteEdit": "Edit",
+  "@claudePaletteEdit": {
+    "description": "Button that edits the selected custom Claude palette."
+  },
+  "claudePaletteDelete": "Delete",
+  "@claudePaletteDelete": {
+    "description": "Button that deletes the selected custom Claude palette."
+  },
+  "claudePaletteCopy": "Duplicate",
+  "@claudePaletteCopy": {
+    "description": "Button that copies the selected built-in Claude palette into a new custom one."
+  },
+  "claudePaletteCopyOf": "Copy of {name}",
+  "@claudePaletteCopyOf": {
+    "description": "Prefilled name of a copied Claude palette; {name} is the source palette."
+  },
+  "claudePaletteNameLabel": "Name",
+  "@claudePaletteNameLabel": {
+    "description": "Label of the custom Claude palette name field."
+  },
+  "claudePaletteNamePlaceholder": "Custom palette",
+  "@claudePaletteNamePlaceholder": {
+    "description": "Placeholder of the custom Claude palette name field."
+  },
+  "claudePaletteLightCanvas": "Light canvas",
+  "@claudePaletteLightCanvas": {
+    "description": "Label of the custom Claude palette light canvas colour."
+  },
+  "claudePaletteLightSurface": "Light surface",
+  "@claudePaletteLightSurface": {
+    "description": "Label of the custom Claude palette light surface colour; empty keeps the flat canvas."
+  },
+  "claudePaletteLightText": "Light text",
+  "@claudePaletteLightText": {
+    "description": "Label of the custom Claude palette light text colour."
+  },
+  "claudePaletteLightLink": "Light link",
+  "@claudePaletteLightLink": {
+    "description": "Label of the custom Claude palette light link colour."
+  },
+  "claudePaletteDarkCanvas": "Dark canvas",
+  "@claudePaletteDarkCanvas": {
+    "description": "Label of the custom Claude palette dark canvas colour."
+  },
+  "claudePaletteDarkSurface": "Dark surface",
+  "@claudePaletteDarkSurface": {
+    "description": "Label of the custom Claude palette dark surface colour; empty keeps the flat canvas."
+  },
+  "claudePaletteDarkText": "Dark text",
+  "@claudePaletteDarkText": {
+    "description": "Label of the custom Claude palette dark text colour."
+  },
+  "claudePaletteDarkLink": "Dark link",
+  "@claudePaletteDarkLink": {
+    "description": "Label of the custom Claude palette dark link colour."
+  },
+  "claudePaletteAccent": "Accent",
+  "@claudePaletteAccent": {
+    "description": "Label of the custom Claude palette accent colour."
+  },
+  "claudePaletteSave": "Save",
+  "@claudePaletteSave": {
+    "description": "Button that stores the custom Claude palette draft."
+  },
+  "claudePaletteCancel": "Cancel",
+  "@claudePaletteCancel": {
+    "description": "Button that discards the custom Claude palette draft."
+  },
+  "claudePaletteError": "{field} needs a #RGB or #RRGGBB hex colour.",
+  "@claudePaletteError": {
+    "description": "Validation error of a custom Claude palette colour field; {field} is the field name."
+  },
+  "claudePaletteInvalid": "The palette needs an id, a name and valid hex colours.",
+  "@claudePaletteInvalid": {
+    "description": "Error shown when a custom Claude palette cannot be stored."
+  },
+  "claudePaletteCustomName": "Custom palette {number}",
+  "@claudePaletteCustomName": {
+    "description": "Default name of a new custom Claude palette; {number} is its position."
+  },
+  "claudePaletteBuiltInBadge": "built-in",
+  "@claudePaletteBuiltInBadge": {
+    "description": "Badge marking a built-in Claude palette chip."
+  },
+  "@claudeSessionSearchEmpty": {
+    "description": "Shown when the Claude Style session search finds nothing."
+  },
+  "@claudeSettingsLabel": {
+    "description": "Accessible label for the Claude contextual settings button."
+  },
+  "@claudeStatTurns": {
+    "description": "Turn count in the Claude bottom stats row.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "claudeStatOutput": "out {tokens}",
+  "claudeStatElapsed": "elapsed {duration}",
+  "claudeStatCache": "cache {read}/{write}",
+  "claudeHomeSessionUnknown": "Untitled session",
+  "noticeClaudeCompactFailed": "Could not start compaction.",
+  "@claudeWorkspaceActivityTitle": {
+    "description": "Header of the Claude Studio home card summarising the current workspace."
+  },
+  "@claudeCountActiveDays": {
+    "description": "Active-day count value in the Claude Studio workspace card.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "3"
+      }
+    }
+  },
+  "claudeCountActiveDays": "{count, plural, one {# day} other {# days}}",
+  "claudeStatsDetailTitle": "Session details",
+  "claudeUsageTitle": "Session usage",
+  "@claudeStatsCloseHint": {
+    "description": "Dismiss hint at the bottom of the stats popover."
+  },
+  "@claudeHomeSessionUnknown": {
+    "description": "Placeholder for a session with no identifiable title."
+  },
+  "claudeStatsCloseHint": "Click outside to close",
+  "@claudeWorkspaceSessions": {
+    "description": "Label for the conversation count in the Claude Studio workspace card."
+  },
+  "claudeProcessColumn": "Column",
+  "@claudeUsageCache": {
+    "description": "Label for cache token usage."
+  },
+  "@claudeContextChipTooltip": {
+    "description": "Tooltip on the Claude preset's context capacity chip under the composer."
+  },
+  "@claudeHomeWelcome": {
+    "description": "Classic home greeting text shown when there is no conversation."
+  },
+  "@claudeStatCache": {
+    "description": "Cache read/write token counts in the Claude bottom stats row.",
+    "placeholders": {
+      "read": {
+        "type": "String",
+        "example": "1K"
+      },
+      "write": {
+        "type": "String",
+        "example": "200"
+      }
+    }
+  },
+  "@claudeUsageContext": {
+    "description": "Label for context usage."
+  },
+  "@claudeUsageTitle": {
+    "description": "Header of the usage overview card in Studio home."
+  },
+  "@claudeProcessStyleLabel": {
+    "description": "Section header in the Claude settings popover for process layout choice."
+  },
+  "claudeMascotToggle": "Show mascot",
+  "claudeStatSteps": "{count, plural, one {# step} other {# steps}}",
+  "@claudeHomeClassic": {
+    "description": "Radio option: centered classic home."
+  },
+  "@errorPiCompactFailed": {
+    "description": "Error label when the Claude preset's compact request cannot be sent."
+  },
+  "claudeSettingsLabel": "Claude settings",
+  "claudeCountConversations": "{count, plural, one {# conversation} other {# conversations}}",
+  "claudeUsageUnknown": "No usage data yet.",
+  "@claudeStatSteps": {
+    "description": "Tool-call step count in the Claude bottom stats row.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "7"
+      }
+    }
+  },
+  "claudeViewTrajectory": "Trajectory",
+  "claudeRecentTitle": "Recent sessions",
+  "claudeUsageCache": "Cache",
+  "claudeCompactButton": "Compact context",
+  "claudeWorkspaceActiveDays": "Active days",
+  "claudeHomeClassic": "Classic",
+  "@claudeRecentTitle": {
+    "description": "Header of the recent sessions list in Studio home."
+  },
+  "claudeHomeStudio": "Studio",
+  "@claudeCountConversations": {
+    "description": "Conversation count value in the Claude Studio workspace card.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "5"
+      }
+    }
+  },
+  "@claudeViewChat": {
+    "description": "Segment label for the Chat view in the Claude preset header."
+  },
+  "claudeHomeWelcome": "How can I help you today?",
+  "@claudeTimeJustNow": {
+    "description": "Relative timestamp for events within the last minute."
+  },
+  "@claudeProcessColumn": {
+    "description": "Radio option: columnar process display."
+  },
+  "claudeUsageCost": "Cost",
+  "@claudeHomeStyleLabel": {
+    "description": "Section header in the Claude settings popover for home style choice."
+  },
+  "claudeProcessFlat": "Flat",
+  "claudeHomeHint": "Start a new conversation or open a session from the sidebar.",
+  "claudeStatSpeed": "{rate} tok/s",
+  "@claudeTrajectoryToolUnknown": {
+    "description": "Placeholder name for an unidentified tool call in trajectory view."
+  },
+  "claudeWaitingLabel": "Thinking…",
+  "@claudeWaitingLabel": {
+    "description": "Short text shown under a live Claude turn before the first token arrives, next to a small pulsing accent dot."
+  },
+  "claudeWorkspaceActivityTitle": "This workspace",
+  "@noticeClaudeCompactFailed": {
+    "description": "Notice shown when the Claude preset's compact request fails."
+  },
+  "@claudeMascotToggle": {
+    "description": "Toggle in the Claude settings popover controlling the Pi pixel mascot visibility."
+  },
+  "@claudeMascotLabel": {
+    "description": "Accessible name for the original Pi pixel mascot drawn on the composer's top edge in the Claude preset."
+  },
+  "@claudeStatSpeed": {
+    "description": "Current token-per-second rate in the Claude bottom stats row.",
+    "placeholders": {
+      "rate": {
+        "type": "String",
+        "example": "24.0"
+      }
+    }
+  },
+  "claudeUsageInput": "Input",
+  "claudeWorkspaceSessions": "Sessions",
+  "@claudeSerifToggle": {
+    "description": "Toggle in the Claude settings popover controlling the final-answer serif font."
+  },
+  "claudeProcessStyleLabel": "Process display",
+  "@claudeStatContext": {
+    "description": "Context capacity entry in the Claude bottom stats row.",
+    "placeholders": {
+      "context": {
+        "type": "String",
+        "example": "12K/200K"
+      }
+    }
+  },
+  "@claudeHomeHint": {
+    "description": "Hint text below the classic home greeting."
+  },
+  "@claudeStatInput": {
+    "description": "Input-token count in the Claude bottom stats row.",
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "1.2K"
+      }
+    }
+  },
+  "@claudeStatOutput": {
+    "description": "Output-token count in the Claude bottom stats row.",
+    "placeholders": {
+      "tokens": {
+        "type": "String",
+        "example": "340"
+      }
+    }
+  },
+  "@claudeUsageUnknown": {
+    "description": "Shown in the usage card when there is no data."
+  },
+  "@claudeHomeStudio": {
+    "description": "Radio option: left-aligned studio home with workspace overview."
+  },
+  "errorPiCompactFailed": "Compaction request failed.",
+  "claudeTrajectoryToolUnknown": "tool",
+  "claudeMascotLabel": "Pi assistant",
+  "claudeStatTurns": "{count, plural, one {# turn} other {# turns}}",
+  "@claudeHomeWorkspaceDefault": {
+    "description": "Default workspace name in the Studio home header."
+  },
+  "claudeTimeJustNow": "just now",
+  "claudeContextChipTooltip": "Session context usage. Click to view details or compact when available.",
+  "claudeViewChat": "Chat",
+  "claudeStatContext": "ctx {context}",
+  "@claudeUsageInput": {
+    "description": "Label for input token count."
+  },
+  "claudeSerifToggle": "Serif answer font",
+  "claudeHomeStyleLabel": "New conversation home",
+  "@claudeCompactButton": {
+    "description": "Button to compact the session context in the stats popover."
+  },
+  "@claudeUsageOutput": {
+    "description": "Label for output token count."
+  },
+  "@claudeWorkspaceActiveDays": {
+    "description": "Label for the active-day count in the Claude Studio workspace card."
+  },
+  "claudeUsageContext": "Context",
+  "@claudeProcessFlat": {
+    "description": "Radio option: flat inline process display."
+  },
+  "@claudeStatElapsed": {
+    "description": "Elapsed-time entry in the Claude bottom stats row.",
+    "placeholders": {
+      "duration": {
+        "type": "String",
+        "example": "12s"
+      }
+    }
+  },
+  "@claudeViewTrajectory": {
+    "description": "Segment label for the Trajectory view in the Claude preset header."
+  },
+  "claudeUsageOutput": "Output",
+  "@claudeStatsDetailTitle": {
+    "description": "Header of the in-place stats detail popover."
+  },
+  "claudeStatInput": "in {tokens}",
+  "claudeHomeWorkspaceDefault": "Workspace",
+  "@claudeUsageCost": {
+    "description": "Label for session cost."
+  },
+  "claudeWorkspaceSevenDayTitle": "Last 7 days",
+  "@claudeWorkspaceSevenDayTitle": {
+    "description": "Header of the Claude Studio home seven-day workspace activity strip."
+  },
+  "claudeWorkspaceSevenDayEmpty": "No activity in the last 7 days.",
+  "@claudeWorkspaceSevenDayEmpty": {
+    "description": "Empty state for the Claude Studio home seven-day activity strip when the workspace has no recorded activity."
+  },
+  "claudeWorkspaceSevenDayRounds": "Rounds",
+  "@claudeWorkspaceSevenDayRounds": {
+    "description": "Label for the total conversation-round count in the Claude Studio seven-day overview."
+  },
+  "claudeCountRounds": "{count, plural, one {# round} other {# rounds}}",
+  "@claudeCountRounds": {
+    "description": "Conversation-round count value in the Claude Studio seven-day overview.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "claudeUsageCostUnknown": "Unknown",
+  "@claudeUsageCostUnknown": {
+    "description": "Shown where Pi recorded no cost for the workspace window, instead of guessing a price."
+  },
+  "claudeModelSortLabel": "Model order",
+  "@claudeModelSortLabel": {
+    "description": "Section header in the Claude settings popover for the model picker order."
+  },
+  "claudeModelSortCatalog": "Catalog",
+  "@claudeModelSortCatalog": {
+    "description": "Model order option: keep the catalog's own order."
+  },
+  "claudeModelSortModel": "Model ID",
+  "@claudeModelSortModel": {
+    "description": "Model order option: sort the picker by model identifier."
+  },
+  "claudeModelSortBrand": "Brand",
+  "@claudeModelSortBrand": {
+    "description": "Model order option: sort the picker by brand."
   }
 }

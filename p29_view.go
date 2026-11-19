@@ -148,6 +148,34 @@ func p29TurnCard(c *ui.Context, p palette, content func()) {
 // tool-only ones, which never start a turn of their own — answer it. Both
 // presets share the commercial chrome: a 35px header row per side and the
 // body indented 46px under it.
+// p29NextTurn groups one turn out of the flat transcript slice, starting at
+// cursor i: an optional user prompt followed by the assistant messages that
+// answer it. It is the single source of the transcript grouping so the
+// transcript, the Claude trajectory view and any future consumer agree on
+// turn boundaries. A record that is neither user nor assistant — restored
+// history carrying an unexpected role — still advances the cursor, so callers
+// can never loop forever. It returns the next cursor, the turn's first index
+// (for a stable key), the prompt (nil when a turn has no user message) and the
+// assistant messages.
+func p29NextTurn(messages []chatMessage, i int) (int, int, *chatMessage, []*chatMessage) {
+	start := i
+	var prompt *chatMessage
+	if messages[i].role == chatUser {
+		prompt = &messages[i]
+		i++
+	}
+	var assistants []*chatMessage
+	for i < len(messages) && messages[i].role == chatAssistant {
+		assistants = append(assistants, &messages[i])
+		i++
+	}
+	if i == start {
+		// Neither user nor assistant: consume the one record to guarantee progress.
+		i++
+	}
+	return i, start, prompt, assistants
+}
+
 func (s *appState) p29Transcript(c *ui.Context) {
 	lastAssistant := -1
 	for i := range s.chat {
@@ -167,17 +195,10 @@ func (s *appState) p29Transcript(c *ui.Context) {
 		s.chatView.transcriptOriginKnown = true
 	}
 	for i := 0; i < len(s.chat); {
-		start := i
+		var start int
 		var prompt *chatMessage
-		if s.chat[i].role == chatUser {
-			prompt = &s.chat[i]
-			i++
-		}
 		var assistants []*chatMessage
-		for i < len(s.chat) && s.chat[i].role == chatAssistant {
-			assistants = append(assistants, &s.chat[i])
-			i++
-		}
+		i, start, prompt, assistants = p29NextTurn(s.chat, i)
 		live := s.runActive() && len(assistants) > 0 && i-1 == lastAssistant
 		turnKey := fmt.Sprintf("p29-turn-%d", start)
 		ui.Column(c).Key(turnKey).FillWidth().MinWidth(0).Shrink(0).Gap(10).
@@ -203,6 +224,10 @@ func (s *appState) p29Transcript(c *ui.Context) {
 func (s *appState) p29UserTurn(c *ui.Context, p palette, tones p29Tones, turnKey string, prompt *chatMessage) {
 	if p.preset == appearancePresetBoardUI {
 		s.p29UserBubble(c, p, turnKey, prompt)
+		return
+	}
+	if p.preset == appearancePresetClaude {
+		s.claudeUserBubble(c, p, turnKey, prompt)
 		return
 	}
 	you := text("p29UserLabel")
@@ -308,11 +333,22 @@ func (s *appState) p29AssistantTurn(
 	s.p29TurnHeader(c, p, tones, turnKey, assistants, live)
 
 	hasProcess := len(turn.nodes) > 0 || turn.status == chat.Running
+	// Claude's empty live turn (nothing built yet, still streaming) must show
+	// exactly one "in progress" line: the waiting line below, not the process
+	// summary too. Suppress the summary only in that narrow case so a turn that
+	// has begun producing nodes still folds normally.
+	claudeEmptyLive := p.preset == appearancePresetClaude && live &&
+		turn.status == chat.Running && len(turn.nodes) == 0 &&
+		turn.finalKind == p29FinalNone
 	open := state.processOpen(turn.status, live, !s.chatView.conversation.AtLatest())
+	// The Claude preset offers a Flat process mode: the same activity rows and
+	// their click-through details, but without the rail and marker indent, so
+	// every step sits flush at the body inset. Non-Claude presets ignore it.
+	flatProcess := p.preset == appearancePresetClaude && s.claudeProcessFlat
 
 	body := ui.Column(c).FillWidth().MinWidth(0).Gap(10).Padding(0, 0, 0, p29BodyIndent)
 	body.Children(func() {
-		if hasProcess {
+		if hasProcess && !claudeEmptyLive {
 			s.p29ProcessSummary(c, p, tones, turnKey, state, &turn, open, reduced, elapsed)
 		}
 		// The settle coordination: when the watched turn stops streaming,
@@ -413,9 +449,19 @@ func (s *appState) p29AssistantTurn(
 			})
 			inner.Children(func() {
 				if showProcess {
-					s.p29Timeline(c, p, tones, turnKey, state, &turn, live, animateNodes, reduced)
+					s.p29Timeline(c, p, tones, turnKey, state, &turn, live, animateNodes, reduced, flatProcess)
 				}
-				s.p29Final(c, p, tones, turnKey, state, &turn, reduced)
+				if p.preset == appearancePresetClaude {
+					s.claudeFinalAnswer(c, p, tones, turnKey, state, &turn, reduced)
+				} else {
+					s.p29Final(c, p, tones, turnKey, state, &turn, reduced)
+				}
+				// Claude preset: the waiting line rides inside the reveal
+				// container, so the first token replacing it runs through the
+				// same settle coordination instead of snapping the height.
+				if p.preset == appearancePresetClaude && claudeEmptyLive {
+					s.claudeWaitingLine(c, p, tones, reduced)
+				}
 			})
 		})
 		if turn.status == chat.Failed || turn.status == chat.Cancelled {
@@ -453,6 +499,8 @@ func (s *appState) p29AssistantTurn(
 				})
 			}
 		}
+		// The Claude empty live turn's waiting line is drawn inside the reveal
+		// container above; nothing extra is added here.
 		if !turn.live && turn.status != chat.Running {
 			// The action row aligns with the body at the same 46px
 			// inset (the commercial pl-[46px] action line).
@@ -774,21 +822,31 @@ func (s *appState) p29Timeline(
 	live bool,
 	animate bool,
 	reduced bool,
+	flat bool,
 ) {
 	// The cuts are collected for this frame only: a node that is no longer
 	// built must not leave a gap in the thread.
 	state.railCuts = nil
+	// The left inset under the body. The column rail keeps the commercial
+	// 7px rail + 16px content inset; the Claude flat mode drops it so the rows
+	// sit flush, and it paints no rail line.
+	var railInset float32
+	if !flat {
+		railInset = p29RailInset + p29RailContentInset
+	}
 	rail := ui.Column(c).FillWidth().MinWidth(0).Gap(4).
-		Padding(2, 0, 2, p29RailInset+p29RailContentInset)
-	rail.Draw(func(pn *ui.Painter, r ui.Rect) {
-		// The rail stops where a marker sits, so nothing has to be painted over
-		// it: a filled disc looked right on an opaque page and wrong on the
-		// J Agent glass card, where it read as a dark dot.
-		x := r.X + p29RailInset
-		for _, segment := range p29RailSegments(r.Y, r.Y+r.H, state.railCuts) {
-			pn.Line(x, segment[0], x, segment[1], p29RailWidth, tones.rail)
-		}
-	})
+		Padding(2, 0, 2, railInset)
+	if !flat {
+		rail.Draw(func(pn *ui.Painter, r ui.Rect) {
+			// The rail stops where a marker sits, so nothing has to be painted over
+			// it: a filled disc looked right on an opaque page and wrong on the
+			// J Agent glass card, where it read as a dark dot.
+			x := r.X + p29RailInset
+			for _, segment := range p29RailSegments(r.Y, r.Y+r.H, state.railCuts) {
+				pn.Line(x, segment[0], x, segment[1], p29RailWidth, tones.rail)
+			}
+		})
+	}
 	rail.Children(func() {
 		for n := range turn.nodes {
 			node := &turn.nodes[n]
@@ -819,7 +877,7 @@ func (s *appState) p29Timeline(
 			row.Children(func() {
 				if node.kind == p29NodeActivity {
 					s.p29ActivityNode(c, p, tones, turnKey, state, turn, node,
-						live, reduced)
+						live, reduced, flat)
 				} else {
 					s.p29Commentary(c, node, live)
 				}
@@ -840,6 +898,7 @@ func (s *appState) p29ActivityNode(
 	node *p29Node,
 	live bool,
 	reduced bool,
+	flat bool,
 ) {
 	actKey := turnKey + "/" + node.id
 	isLatest := p29ActivityIsLatest(turn.nodes, p29ActivityIndexOf(turn.nodes, node))
@@ -859,15 +918,19 @@ func (s *appState) p29ActivityNode(
 	}
 
 	// The 16px marker sits on the rail; the content keeps its 16px inset.
-	marker := ui.Box(c).Size(16, 16).Shrink(0).Margin(5, 0, 0, -24).Center()
-	// The rail leaves a gap where this marker stands, taken from the previous
-	// frame's layout, which is known whether or not the marker painted.
-	if bounds := marker.Bounds(); bounds.H > 0 {
-		state.railCuts = append(state.railCuts, bounds)
+	// In the Claude flat process mode there is no rail, so the marker is
+	// dropped entirely and the status line rides flush at the body inset.
+	if !flat {
+		marker := ui.Box(c).Size(16, 16).Shrink(0).Margin(5, 0, 0, -24).Center()
+		// The rail leaves a gap where this marker stands, taken from the previous
+		// frame's layout, which is known whether or not the marker painted.
+		if bounds := marker.Bounds(); bounds.H > 0 {
+			state.railCuts = append(state.railCuts, bounds)
+		}
+		marker.Children(func() {
+			s.p29ActivityMarker(c, tones, *node, isLatest && live, reduced)
+		})
 	}
-	marker.Children(func() {
-		s.p29ActivityMarker(c, tones, *node, isLatest && live, reduced)
-	})
 
 	content := ui.Column(c).Grow(1).MinWidth(0).Gap(4)
 	content.Children(func() {

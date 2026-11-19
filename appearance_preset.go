@@ -15,6 +15,11 @@ const (
 	// neutral tokens, Inter with Noto Sans SC, opaque surfaces and a right-side
 	// user bubble. See docs/P31-design.md.
 	appearancePresetBoardUI appearancePreset = "boardui"
+	// appearancePresetClaude is the P33 preset: Claude Style's published
+	// canvas, sidebar, link and accent colours, opaque low-decoration
+	// surfaces, a narrow sidebar, an adaptive wide reading column and a
+	// right-side user bubble. See docs/P33-design.md.
+	appearancePresetClaude appearancePreset = "claude"
 )
 
 type visualMetrics struct {
@@ -66,6 +71,8 @@ func normalizeAppearancePreset(value string) appearancePreset {
 		return appearancePresetJAgent
 	case appearancePresetBoardUI:
 		return appearancePresetBoardUI
+	case appearancePresetClaude:
+		return appearancePresetClaude
 	default:
 		return appearancePresetBYOP
 	}
@@ -84,6 +91,10 @@ func (s *appState) jAgentPresetActive() bool {
 
 func (s *appState) boardUIPresetActive() bool {
 	return s.currentAppearancePreset() == appearancePresetBoardUI
+}
+
+func (s *appState) claudePresetActive() bool {
+	return s.currentAppearancePreset() == appearancePresetClaude
 }
 
 func (s *appState) effectiveDark() bool {
@@ -118,6 +129,43 @@ func metricsForAppearancePreset(preset appearancePreset) visualMetrics {
 		m.chatHorizontalPadding = 24
 		m.turnGap = 12
 		return m
+	}
+	if preset == appearancePresetClaude {
+		// P33: Claude Style reads at 16px/1.55 with 14px code (P32 §5.4 lets
+		// the preset own the conversation typography). The sidebar is narrow
+		// and compact, the reading column follows the window up to 960, and
+		// the user bubble rides on the right at a 16px radius like BoardUI's.
+		return visualMetrics{
+			bodyFont:                 16,
+			codeFont:                 14,
+			captionFont:              12,
+			uiFont:                   14,
+			titleFont:                18,
+			navFont:                  13,
+			navItemHeight:            28,
+			sessionRowHeight:         28,
+			navGap:                   2,
+			sessionGap:               2,
+			navRadius:                0,
+			navPaddingX:              8,
+			inputRadius:              8,
+			navDefaultWidth:          240,
+			navMinWidth:              200,
+			navMaxWidth:              280,
+			shellSpacing:             0,
+			mainRadius:               0,
+			chatContentWidth:         960,
+			chatContentMaxWidth:      960,
+			chatContentFollowsWindow: true,
+			turnGap:                  24,
+			chatHorizontalPadding:    48,
+			chatBottomPadding:        8,
+			composerRadius:           8,
+			composerMinHeight:        96,
+			composerPadding:          12,
+			userBubbleRadius:         16,
+			transitionMS:             250,
+		}
 	}
 	if preset == appearancePresetJAgent {
 		return visualMetrics{
@@ -212,9 +260,10 @@ func (s *appState) trafficLightY() int {
 
 // chatContentColumnWidth is the width of the conversation content column for
 // a palette at a given main-area width (P32 §5.1): presets that follow the
-// window take min(chatContentMaxWidth, mainWidth - 2×padding) floored at 0;
-// the BYOP preset keeps its fixed chatContentWidth because the Onevra
-// component ignores anything wider.
+// window take min(chatContentMaxWidth, mainWidth - 2×padding) floored at 0 —
+// the Claude width choices all follow the window, so every preset's cap meets
+// the real available width; the BYOP preset keeps its fixed chatContentWidth
+// because the Onevra component ignores anything wider.
 func chatContentColumnWidth(p palette, mainWidth float32) float32 {
 	if !p.chatContentFollowsWindow {
 		return p.chatContentWidth

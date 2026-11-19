@@ -5,16 +5,41 @@ import (
 	"sort"
 	"strconv"
 	"strings"
+	"sync"
 	"time"
 	"unicode"
 
+	"github.com/egoist/mygo/i18n"
 	"github.com/egoist/mygo/ui"
 	"github.com/oneo-me/onevra/source/components"
 	"github.com/oneo-me/onevra/source/components/chat"
 	lu "github.com/oneo-me/onevra/source/icons/lucide"
+	"golang.org/x/text/collate"
+	"golang.org/x/text/language"
 )
 
 const thinkingCommitDelay = 400 * time.Millisecond
+
+// P33: model-picker order modes. catalog keeps the incoming (provider) order,
+// model sorts by model ID, brand sorts by brand then model ID.
+const (
+	claudeModelSortCatalog = "catalog"
+	claudeModelSortModel   = "model"
+	claudeModelSortBrand   = "brand"
+)
+
+// normalizeClaudeModelSort folds any saved value onto one of the three modes;
+// an unknown value falls back to the catalog default.
+func normalizeClaudeModelSort(value string) string {
+	switch strings.ToLower(strings.TrimSpace(value)) {
+	case claudeModelSortModel:
+		return claudeModelSortModel
+	case claudeModelSortBrand:
+		return claudeModelSortBrand
+	default:
+		return claudeModelSortCatalog
+	}
+}
 
 type modelTuple struct {
 	VariantID string
@@ -407,4 +432,93 @@ func piThinkingRestore(current string, remembered modelTuple, hasRemembered bool
 		return "", false
 	}
 	return remembered.Thinking, false
+}
+
+// ─── P33: accessible model order for the Claude picker ─────────────────────
+
+// claudeModelSort orders the model picker by the catalog's own sequence
+// (catalog), by model ID (model), or by brand (brand). It is a stable sort of
+// whole families, so every family — including a family that groups several
+// context-capacity variants — stays intact; the sort never splits capacity
+// variants across the list. The "model" and "brand" groupings are ordered with
+// the active language's collation, so accented and case-mixed vendor and model
+// names sort correctly for the locale the app is showing.
+func claudeModelSortSortedFamilies(families []piModelFamily, mode string) []piModelFamily {
+	mode = strings.ToLower(strings.TrimSpace(mode))
+	if mode != claudeModelSortModel && mode != claudeModelSortBrand {
+		return families // catalog (default) preserves the incoming order.
+	}
+	coll := claudeModelCollator()
+	out := make([]piModelFamily, len(families))
+	copy(out, families)
+	sort.SliceStable(out, func(i, j int) bool {
+		switch mode {
+		case claudeModelSortModel:
+			if cmp := coll.CompareString(claudeModelSortModelKey(out[i]), claudeModelSortModelKey(out[j])); cmp != 0 {
+				return cmp < 0
+			}
+			return coll.CompareString(out[i].Provider, out[j].Provider) < 0
+		case claudeModelSortBrand:
+			if cmp := coll.CompareString(claudeModelSortBrandKey(out[i]), claudeModelSortBrandKey(out[j])); cmp != 0 {
+				return cmp < 0
+			}
+			return coll.CompareString(claudeModelSortModelKey(out[i]), claudeModelSortModelKey(out[j])) < 0
+		}
+		return false
+	})
+	return out
+}
+
+// claudeModelCollator is the collation for the language the app is showing,
+// cached per locale tag (a model picker opens infrequently, but a sort compares
+// many strings). An unparseable or unset tag falls back to root-English order.
+var claudeModelCollatorCache sync.Map // string -> *collate.Collator
+
+func claudeModelCollator() *collate.Collator {
+	loc := i18n.Locale()
+	if cached, ok := claudeModelCollatorCache.Load(loc); ok {
+		return cached.(*collate.Collator)
+	}
+	tag, err := language.Parse(loc)
+	if err != nil || loc == "" {
+		tag = language.English
+	}
+	coll := collate.New(tag)
+	claudeModelCollatorCache.Store(loc, coll)
+	return coll
+}
+
+// claudeModelSortModelKey is the family's lowest model ID, the identifier
+// shown as the row subtitle, so "model" order matches what the picker displays.
+func claudeModelSortModelKey(family piModelFamily) string {
+	best := ""
+	for _, variant := range family.Variants {
+		id := strings.ToLower(strings.TrimSpace(variant.ID))
+		if id == "" {
+			continue
+		}
+		if best == "" || id < best {
+			best = id
+		}
+	}
+	if best == "" {
+		best = strings.ToLower(strings.TrimSpace(family.Label))
+	}
+	return best
+}
+
+// claudeModelSortBrandKey groups families by their provider and detected
+// brand, so the "brand" order clusters like-named vendors together.
+func claudeModelSortBrandKey(family piModelFamily) string {
+	brand := ""
+	for _, variant := range family.Variants {
+		if b := modelBrand(family.Provider, variant.ID, fallback(variant.Name, family.Label)); b != "" {
+			brand = b
+			break
+		}
+	}
+	if brand == "" {
+		brand = strings.ToLower(strings.TrimSpace(family.Provider))
+	}
+	return brand
 }

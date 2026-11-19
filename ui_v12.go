@@ -474,8 +474,25 @@ func opaqueComposerV12(c *ui.Context, p palette, draft *string,
 	empty := strings.TrimSpace(*draft) == ""
 	canSend := (!empty || allowEmptySend) && !options.SendDisabled
 	result.Root = ui.Column(c).FillWidth().MinWidth(0).Shrink(0).Children(func() {
-		card := ui.Column(c).FillWidth().MinWidth(0).MinHeight(96).
-			Padding(12, 12, 10, 12).Gap(8)
+		// P33 finding #9: the card's height and padding follow the active
+		// preset's metrics instead of a hard-coded 96/12, so the Claude preset's
+		// 96 min-height (matching BYOP) and any preset that overrides the value
+		// actually take effect. The bottom keeps a 2 DIP smaller inset for the
+		// trailing row, as the original hard-coded 12/12/10/12 did.
+		cardMinHeight := p.composerMinHeight
+		if cardMinHeight <= 0 {
+			cardMinHeight = 96
+		}
+		cardPad := p.composerPadding
+		if cardPad <= 0 {
+			cardPad = 12
+		}
+		cardPadBottom := cardPad - 2
+		if cardPadBottom < 0 {
+			cardPadBottom = 0
+		}
+		card := ui.Column(c).FillWidth().MinWidth(0).MinHeight(cardMinHeight).
+			Padding(cardPad, cardPad, cardPadBottom, cardPad).Gap(8)
 		// P31 §3: the card corner follows the preset's composer radius — the
 		// BYOP metric keeps the old 8 (= v12InputRadius), BoardUI raises it
 		// to 24. This composer is only built for those two presets; J Agent

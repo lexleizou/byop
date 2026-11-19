@@ -43,8 +43,10 @@ func wallpaperBitmap(name string) *ui.Bitmap {
 }
 
 func (s *appState) activeWallpaper() string {
-	if s.currentAppearancePreset() == appearancePresetBoardUI {
-		// P31 §4: BoardUI draws no wallpaper; "none" keeps every caller honest.
+	if s.currentAppearancePreset() == appearancePresetBoardUI ||
+		s.currentAppearancePreset() == appearancePresetClaude {
+		// P31 §4; P33: Claude Style draws no wallpaper; "none" keeps every
+		// caller honest.
 		return "none"
 	}
 	if s.jAgentPresetActive() {
@@ -60,7 +62,8 @@ func (s *appState) wallpaperBackdrop(
 	c *ui.Context,
 	dark, high, reduceTransparency bool,
 ) bool {
-	if s.currentAppearancePreset() == appearancePresetBoardUI ||
+	if (s.currentAppearancePreset() == appearancePresetBoardUI ||
+		s.currentAppearancePreset() == appearancePresetClaude) ||
 		!deepLiquidGlassActive(dark, high, reduceTransparency) ||
 		s.activeWallpaper() == "none" {
 		return false

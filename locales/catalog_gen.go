@@ -5628,7 +5628,7 @@ func (msgs Messages) SettingsAppearancePresetTitle() string {
 	return Catalog.Format(msgs.locale, "settingsAppearancePresetTitle", nil)
 }
 
-// SettingsAppearancePresetDescription says "Use BYOP's material system or the measured J Agent dark appearance."
+// SettingsAppearancePresetDescription says "Use BYOP's material system, the measured J Agent dark appearance, BoardUI, or Claude Style."
 // in the language the app shows.
 //
 // Description for the selectable visual preset.
@@ -5636,7 +5636,7 @@ func SettingsAppearancePresetDescription() string {
 	return In(i18n.Locale()).SettingsAppearancePresetDescription()
 }
 
-// SettingsAppearancePresetDescription says "Use BYOP's material system or the measured J Agent dark appearance."
+// SettingsAppearancePresetDescription says "Use BYOP's material system, the measured J Agent dark appearance, BoardUI, or Claude Style."
 // in the language of msgs.
 //
 // Description for the selectable visual preset.
@@ -15848,4 +15848,1414 @@ func ChannelsSaveFailed() string { return In(i18n.Locale()).ChannelsSaveFailed()
 // Inline error when saving edits fails.
 func (msgs Messages) ChannelsSaveFailed() string {
 	return Catalog.Format(msgs.locale, "channelsSaveFailed", nil)
+}
+
+// SettingsAppearancePresetClaude says "Claude Style"
+// in the language the app shows.
+//
+// The Claude Style visual preset from P33: opaque canvas, terracotta
+// accent, narrow sidebar and right-side user bubble.
+func SettingsAppearancePresetClaude() string {
+	return In(i18n.Locale()).SettingsAppearancePresetClaude()
+}
+
+// SettingsAppearancePresetClaude says "Claude Style"
+// in the language of msgs.
+//
+// The Claude Style visual preset from P33: opaque canvas, terracotta
+// accent, narrow sidebar and right-side user bubble.
+func (msgs Messages) SettingsAppearancePresetClaude() string {
+	return Catalog.Format(msgs.locale, "settingsAppearancePresetClaude", nil)
+}
+
+// ClaudeSessionSearchLabel says "Search sessions"
+// in the language the app shows.
+//
+// Accessible label of the Claude Style sidebar session search field.
+func ClaudeSessionSearchLabel() string { return In(i18n.Locale()).ClaudeSessionSearchLabel() }
+
+// ClaudeSessionSearchLabel says "Search sessions"
+// in the language of msgs.
+//
+// Accessible label of the Claude Style sidebar session search field.
+func (msgs Messages) ClaudeSessionSearchLabel() string {
+	return Catalog.Format(msgs.locale, "claudeSessionSearchLabel", nil)
+}
+
+// ClaudeSessionSearchPlaceholder says "Search"
+// in the language the app shows.
+//
+// Placeholder of the Claude Style sidebar session search field.
+func ClaudeSessionSearchPlaceholder() string {
+	return In(i18n.Locale()).ClaudeSessionSearchPlaceholder()
+}
+
+// ClaudeSessionSearchPlaceholder says "Search"
+// in the language of msgs.
+//
+// Placeholder of the Claude Style sidebar session search field.
+func (msgs Messages) ClaudeSessionSearchPlaceholder() string {
+	return Catalog.Format(msgs.locale, "claudeSessionSearchPlaceholder", nil)
+}
+
+// ClaudeSessionSearchResults says "{count} match"
+// in the language the app shows.
+//
+// Counts the sessions the search found; {count} is the number.
+func ClaudeSessionSearchResults(count string) string {
+	return In(i18n.Locale()).ClaudeSessionSearchResults(count)
+}
+
+// ClaudeSessionSearchResults says "{count} match"
+// in the language of msgs.
+//
+// Counts the sessions the search found; {count} is the number.
+func (msgs Messages) ClaudeSessionSearchResults(count string) string {
+	return Catalog.Format(msgs.locale, "claudeSessionSearchResults", map[string]any{"count": count})
+}
+
+// ClaudeSessionSearchEmpty says "No session matches this search."
+// in the language the app shows.
+//
+// Shown when the Claude Style session search finds nothing.
+func ClaudeSessionSearchEmpty() string { return In(i18n.Locale()).ClaudeSessionSearchEmpty() }
+
+// ClaudeSessionSearchEmpty says "No session matches this search."
+// in the language of msgs.
+//
+// Shown when the Claude Style session search finds nothing.
+func (msgs Messages) ClaudeSessionSearchEmpty() string {
+	return Catalog.Format(msgs.locale, "claudeSessionSearchEmpty", nil)
+}
+
+// ClaudeSessionSearchScanning says "Searching session bodies…"
+// in the language the app shows.
+//
+// Shown while the Claude Style search scans the workspace session bodies.
+func ClaudeSessionSearchScanning() string { return In(i18n.Locale()).ClaudeSessionSearchScanning() }
+
+// ClaudeSessionSearchScanning says "Searching session bodies…"
+// in the language of msgs.
+//
+// Shown while the Claude Style search scans the workspace session bodies.
+func (msgs Messages) ClaudeSessionSearchScanning() string {
+	return Catalog.Format(msgs.locale, "claudeSessionSearchScanning", nil)
+}
+
+// ClaudeDisplayNameTitle says "Display name"
+// in the language the app shows.
+//
+// Title of the Claude Style sidebar display-name setting.
+func ClaudeDisplayNameTitle() string { return In(i18n.Locale()).ClaudeDisplayNameTitle() }
+
+// ClaudeDisplayNameTitle says "Display name"
+// in the language of msgs.
+//
+// Title of the Claude Style sidebar display-name setting.
+func (msgs Messages) ClaudeDisplayNameTitle() string {
+	return Catalog.Format(msgs.locale, "claudeDisplayNameTitle", nil)
+}
+
+// ClaudeDisplayNameDescription says "The Claude Style sidebar shows this name; empty keeps the built-in Pi brand."
+// in the language the app shows.
+//
+// Description of the Claude Style display-name setting.
+func ClaudeDisplayNameDescription() string { return In(i18n.Locale()).ClaudeDisplayNameDescription() }
+
+// ClaudeDisplayNameDescription says "The Claude Style sidebar shows this name; empty keeps the built-in Pi brand."
+// in the language of msgs.
+//
+// Description of the Claude Style display-name setting.
+func (msgs Messages) ClaudeDisplayNameDescription() string {
+	return Catalog.Format(msgs.locale, "claudeDisplayNameDescription", nil)
+}
+
+// ClaudeDisplayNamePlaceholder says "Pi"
+// in the language the app shows.
+//
+// Placeholder of the Claude Style display-name field.
+func ClaudeDisplayNamePlaceholder() string { return In(i18n.Locale()).ClaudeDisplayNamePlaceholder() }
+
+// ClaudeDisplayNamePlaceholder says "Pi"
+// in the language of msgs.
+//
+// Placeholder of the Claude Style display-name field.
+func (msgs Messages) ClaudeDisplayNamePlaceholder() string {
+	return Catalog.Format(msgs.locale, "claudeDisplayNamePlaceholder", nil)
+}
+
+// ClaudeDisplayNameDefault says "BYOP"
+// in the language the app shows.
+//
+// The built-in brand name the Claude Style sidebar shows without a custom
+// display name.
+func ClaudeDisplayNameDefault() string { return In(i18n.Locale()).ClaudeDisplayNameDefault() }
+
+// ClaudeDisplayNameDefault says "BYOP"
+// in the language of msgs.
+//
+// The built-in brand name the Claude Style sidebar shows without a custom
+// display name.
+func (msgs Messages) ClaudeDisplayNameDefault() string {
+	return Catalog.Format(msgs.locale, "claudeDisplayNameDefault", nil)
+}
+
+// ClaudeWidthTitle says "Conversation width"
+// in the language the app shows.
+//
+// Title of the Claude Style reading-column width setting.
+func ClaudeWidthTitle() string { return In(i18n.Locale()).ClaudeWidthTitle() }
+
+// ClaudeWidthTitle says "Conversation width"
+// in the language of msgs.
+//
+// Title of the Claude Style reading-column width setting.
+func (msgs Messages) ClaudeWidthTitle() string {
+	return Catalog.Format(msgs.locale, "claudeWidthTitle", nil)
+}
+
+// ClaudeWidthDescription says "Compact, wide, or adaptive to the window."
+// in the language the app shows.
+//
+// Description of the Claude Style width setting.
+func ClaudeWidthDescription() string { return In(i18n.Locale()).ClaudeWidthDescription() }
+
+// ClaudeWidthDescription says "Compact, wide, or adaptive to the window."
+// in the language of msgs.
+//
+// Description of the Claude Style width setting.
+func (msgs Messages) ClaudeWidthDescription() string {
+	return Catalog.Format(msgs.locale, "claudeWidthDescription", nil)
+}
+
+// ClaudeWidthCompact says "Compact"
+// in the language the app shows.
+//
+// The compact fixed reading column.
+func ClaudeWidthCompact() string { return In(i18n.Locale()).ClaudeWidthCompact() }
+
+// ClaudeWidthCompact says "Compact"
+// in the language of msgs.
+//
+// The compact fixed reading column.
+func (msgs Messages) ClaudeWidthCompact() string {
+	return Catalog.Format(msgs.locale, "claudeWidthCompact", nil)
+}
+
+// ClaudeWidthAdaptive says "Adaptive"
+// in the language the app shows.
+//
+// The reading column that follows the window up to its ceiling.
+func ClaudeWidthAdaptive() string { return In(i18n.Locale()).ClaudeWidthAdaptive() }
+
+// ClaudeWidthAdaptive says "Adaptive"
+// in the language of msgs.
+//
+// The reading column that follows the window up to its ceiling.
+func (msgs Messages) ClaudeWidthAdaptive() string {
+	return Catalog.Format(msgs.locale, "claudeWidthAdaptive", nil)
+}
+
+// ClaudeWidthWide says "Wide"
+// in the language the app shows.
+//
+// The wide fixed reading column.
+func ClaudeWidthWide() string { return In(i18n.Locale()).ClaudeWidthWide() }
+
+// ClaudeWidthWide says "Wide"
+// in the language of msgs.
+//
+// The wide fixed reading column.
+func (msgs Messages) ClaudeWidthWide() string {
+	return Catalog.Format(msgs.locale, "claudeWidthWide", nil)
+}
+
+// ClaudeSerifTitle says "Body typeface"
+// in the language the app shows.
+//
+// Title of the Claude Style serif/sans body setting.
+func ClaudeSerifTitle() string { return In(i18n.Locale()).ClaudeSerifTitle() }
+
+// ClaudeSerifTitle says "Body typeface"
+// in the language of msgs.
+//
+// Title of the Claude Style serif/sans body setting.
+func (msgs Messages) ClaudeSerifTitle() string {
+	return Catalog.Format(msgs.locale, "claudeSerifTitle", nil)
+}
+
+// ClaudeSerifDescription says "Serif or sans-serif conversation body."
+// in the language the app shows.
+//
+// Description of the Claude Style body typeface setting.
+func ClaudeSerifDescription() string { return In(i18n.Locale()).ClaudeSerifDescription() }
+
+// ClaudeSerifDescription says "Serif or sans-serif conversation body."
+// in the language of msgs.
+//
+// Description of the Claude Style body typeface setting.
+func (msgs Messages) ClaudeSerifDescription() string {
+	return Catalog.Format(msgs.locale, "claudeSerifDescription", nil)
+}
+
+// ClaudeSerifSans says "Sans-serif"
+// in the language the app shows.
+//
+// The sans-serif body choice.
+func ClaudeSerifSans() string { return In(i18n.Locale()).ClaudeSerifSans() }
+
+// ClaudeSerifSans says "Sans-serif"
+// in the language of msgs.
+//
+// The sans-serif body choice.
+func (msgs Messages) ClaudeSerifSans() string {
+	return Catalog.Format(msgs.locale, "claudeSerifSans", nil)
+}
+
+// ClaudeSerifSerif says "Serif"
+// in the language the app shows.
+//
+// The serif body choice.
+func ClaudeSerifSerif() string { return In(i18n.Locale()).ClaudeSerifSerif() }
+
+// ClaudeSerifSerif says "Serif"
+// in the language of msgs.
+//
+// The serif body choice.
+func (msgs Messages) ClaudeSerifSerif() string {
+	return Catalog.Format(msgs.locale, "claudeSerifSerif", nil)
+}
+
+// ClaudePaletteTitle says "Colour palette"
+// in the language the app shows.
+//
+// Title of the Claude Style palette setting.
+func ClaudePaletteTitle() string { return In(i18n.Locale()).ClaudePaletteTitle() }
+
+// ClaudePaletteTitle says "Colour palette"
+// in the language of msgs.
+//
+// Title of the Claude Style palette setting.
+func (msgs Messages) ClaudePaletteTitle() string {
+	return Catalog.Format(msgs.locale, "claudePaletteTitle", nil)
+}
+
+// ClaudePaletteDescription says "Six built-in palettes; create, rename, edit and delete your own."
+// in the language the app shows.
+//
+// Description of the Claude Style palette setting.
+func ClaudePaletteDescription() string { return In(i18n.Locale()).ClaudePaletteDescription() }
+
+// ClaudePaletteDescription says "Six built-in palettes; create, rename, edit and delete your own."
+// in the language of msgs.
+//
+// Description of the Claude Style palette setting.
+func (msgs Messages) ClaudePaletteDescription() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDescription", nil)
+}
+
+// ClaudePaletteNew says "New palette"
+// in the language the app shows.
+//
+// Button that starts a new custom Claude palette.
+func ClaudePaletteNew() string { return In(i18n.Locale()).ClaudePaletteNew() }
+
+// ClaudePaletteNew says "New palette"
+// in the language of msgs.
+//
+// Button that starts a new custom Claude palette.
+func (msgs Messages) ClaudePaletteNew() string {
+	return Catalog.Format(msgs.locale, "claudePaletteNew", nil)
+}
+
+// ClaudePaletteEdit says "Edit"
+// in the language the app shows.
+//
+// Button that edits the selected custom Claude palette.
+func ClaudePaletteEdit() string { return In(i18n.Locale()).ClaudePaletteEdit() }
+
+// ClaudePaletteEdit says "Edit"
+// in the language of msgs.
+//
+// Button that edits the selected custom Claude palette.
+func (msgs Messages) ClaudePaletteEdit() string {
+	return Catalog.Format(msgs.locale, "claudePaletteEdit", nil)
+}
+
+// ClaudePaletteDelete says "Delete"
+// in the language the app shows.
+//
+// Button that deletes the selected custom Claude palette.
+func ClaudePaletteDelete() string { return In(i18n.Locale()).ClaudePaletteDelete() }
+
+// ClaudePaletteDelete says "Delete"
+// in the language of msgs.
+//
+// Button that deletes the selected custom Claude palette.
+func (msgs Messages) ClaudePaletteDelete() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDelete", nil)
+}
+
+// ClaudePaletteCopy says "Duplicate"
+// in the language the app shows.
+//
+// Button that copies the selected built-in Claude palette into a new custom
+// one.
+func ClaudePaletteCopy() string { return In(i18n.Locale()).ClaudePaletteCopy() }
+
+// ClaudePaletteCopy says "Duplicate"
+// in the language of msgs.
+//
+// Button that copies the selected built-in Claude palette into a new custom
+// one.
+func (msgs Messages) ClaudePaletteCopy() string {
+	return Catalog.Format(msgs.locale, "claudePaletteCopy", nil)
+}
+
+// ClaudePaletteCopyOf says "Copy of {name}"
+// in the language the app shows.
+//
+// Prefilled name of a copied Claude palette; {name} is the source palette.
+func ClaudePaletteCopyOf(name string) string { return In(i18n.Locale()).ClaudePaletteCopyOf(name) }
+
+// ClaudePaletteCopyOf says "Copy of {name}"
+// in the language of msgs.
+//
+// Prefilled name of a copied Claude palette; {name} is the source palette.
+func (msgs Messages) ClaudePaletteCopyOf(name string) string {
+	return Catalog.Format(msgs.locale, "claudePaletteCopyOf", map[string]any{"name": name})
+}
+
+// ClaudePaletteNameLabel says "Name"
+// in the language the app shows.
+//
+// Label of the custom Claude palette name field.
+func ClaudePaletteNameLabel() string { return In(i18n.Locale()).ClaudePaletteNameLabel() }
+
+// ClaudePaletteNameLabel says "Name"
+// in the language of msgs.
+//
+// Label of the custom Claude palette name field.
+func (msgs Messages) ClaudePaletteNameLabel() string {
+	return Catalog.Format(msgs.locale, "claudePaletteNameLabel", nil)
+}
+
+// ClaudePaletteNamePlaceholder says "Custom palette"
+// in the language the app shows.
+//
+// Placeholder of the custom Claude palette name field.
+func ClaudePaletteNamePlaceholder() string { return In(i18n.Locale()).ClaudePaletteNamePlaceholder() }
+
+// ClaudePaletteNamePlaceholder says "Custom palette"
+// in the language of msgs.
+//
+// Placeholder of the custom Claude palette name field.
+func (msgs Messages) ClaudePaletteNamePlaceholder() string {
+	return Catalog.Format(msgs.locale, "claudePaletteNamePlaceholder", nil)
+}
+
+// ClaudePaletteLightCanvas says "Light canvas"
+// in the language the app shows.
+//
+// Label of the custom Claude palette light canvas colour.
+func ClaudePaletteLightCanvas() string { return In(i18n.Locale()).ClaudePaletteLightCanvas() }
+
+// ClaudePaletteLightCanvas says "Light canvas"
+// in the language of msgs.
+//
+// Label of the custom Claude palette light canvas colour.
+func (msgs Messages) ClaudePaletteLightCanvas() string {
+	return Catalog.Format(msgs.locale, "claudePaletteLightCanvas", nil)
+}
+
+// ClaudePaletteLightSurface says "Light surface"
+// in the language the app shows.
+//
+// Label of the custom Claude palette light surface colour; empty keeps the
+// flat canvas.
+func ClaudePaletteLightSurface() string { return In(i18n.Locale()).ClaudePaletteLightSurface() }
+
+// ClaudePaletteLightSurface says "Light surface"
+// in the language of msgs.
+//
+// Label of the custom Claude palette light surface colour; empty keeps the
+// flat canvas.
+func (msgs Messages) ClaudePaletteLightSurface() string {
+	return Catalog.Format(msgs.locale, "claudePaletteLightSurface", nil)
+}
+
+// ClaudePaletteLightText says "Light text"
+// in the language the app shows.
+//
+// Label of the custom Claude palette light text colour.
+func ClaudePaletteLightText() string { return In(i18n.Locale()).ClaudePaletteLightText() }
+
+// ClaudePaletteLightText says "Light text"
+// in the language of msgs.
+//
+// Label of the custom Claude palette light text colour.
+func (msgs Messages) ClaudePaletteLightText() string {
+	return Catalog.Format(msgs.locale, "claudePaletteLightText", nil)
+}
+
+// ClaudePaletteLightLink says "Light link"
+// in the language the app shows.
+//
+// Label of the custom Claude palette light link colour.
+func ClaudePaletteLightLink() string { return In(i18n.Locale()).ClaudePaletteLightLink() }
+
+// ClaudePaletteLightLink says "Light link"
+// in the language of msgs.
+//
+// Label of the custom Claude palette light link colour.
+func (msgs Messages) ClaudePaletteLightLink() string {
+	return Catalog.Format(msgs.locale, "claudePaletteLightLink", nil)
+}
+
+// ClaudePaletteDarkCanvas says "Dark canvas"
+// in the language the app shows.
+//
+// Label of the custom Claude palette dark canvas colour.
+func ClaudePaletteDarkCanvas() string { return In(i18n.Locale()).ClaudePaletteDarkCanvas() }
+
+// ClaudePaletteDarkCanvas says "Dark canvas"
+// in the language of msgs.
+//
+// Label of the custom Claude palette dark canvas colour.
+func (msgs Messages) ClaudePaletteDarkCanvas() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDarkCanvas", nil)
+}
+
+// ClaudePaletteDarkSurface says "Dark surface"
+// in the language the app shows.
+//
+// Label of the custom Claude palette dark surface colour; empty keeps the
+// flat canvas.
+func ClaudePaletteDarkSurface() string { return In(i18n.Locale()).ClaudePaletteDarkSurface() }
+
+// ClaudePaletteDarkSurface says "Dark surface"
+// in the language of msgs.
+//
+// Label of the custom Claude palette dark surface colour; empty keeps the
+// flat canvas.
+func (msgs Messages) ClaudePaletteDarkSurface() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDarkSurface", nil)
+}
+
+// ClaudePaletteDarkText says "Dark text"
+// in the language the app shows.
+//
+// Label of the custom Claude palette dark text colour.
+func ClaudePaletteDarkText() string { return In(i18n.Locale()).ClaudePaletteDarkText() }
+
+// ClaudePaletteDarkText says "Dark text"
+// in the language of msgs.
+//
+// Label of the custom Claude palette dark text colour.
+func (msgs Messages) ClaudePaletteDarkText() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDarkText", nil)
+}
+
+// ClaudePaletteDarkLink says "Dark link"
+// in the language the app shows.
+//
+// Label of the custom Claude palette dark link colour.
+func ClaudePaletteDarkLink() string { return In(i18n.Locale()).ClaudePaletteDarkLink() }
+
+// ClaudePaletteDarkLink says "Dark link"
+// in the language of msgs.
+//
+// Label of the custom Claude palette dark link colour.
+func (msgs Messages) ClaudePaletteDarkLink() string {
+	return Catalog.Format(msgs.locale, "claudePaletteDarkLink", nil)
+}
+
+// ClaudePaletteAccent says "Accent"
+// in the language the app shows.
+//
+// Label of the custom Claude palette accent colour.
+func ClaudePaletteAccent() string { return In(i18n.Locale()).ClaudePaletteAccent() }
+
+// ClaudePaletteAccent says "Accent"
+// in the language of msgs.
+//
+// Label of the custom Claude palette accent colour.
+func (msgs Messages) ClaudePaletteAccent() string {
+	return Catalog.Format(msgs.locale, "claudePaletteAccent", nil)
+}
+
+// ClaudePaletteSave says "Save"
+// in the language the app shows.
+//
+// Button that stores the custom Claude palette draft.
+func ClaudePaletteSave() string { return In(i18n.Locale()).ClaudePaletteSave() }
+
+// ClaudePaletteSave says "Save"
+// in the language of msgs.
+//
+// Button that stores the custom Claude palette draft.
+func (msgs Messages) ClaudePaletteSave() string {
+	return Catalog.Format(msgs.locale, "claudePaletteSave", nil)
+}
+
+// ClaudePaletteCancel says "Cancel"
+// in the language the app shows.
+//
+// Button that discards the custom Claude palette draft.
+func ClaudePaletteCancel() string { return In(i18n.Locale()).ClaudePaletteCancel() }
+
+// ClaudePaletteCancel says "Cancel"
+// in the language of msgs.
+//
+// Button that discards the custom Claude palette draft.
+func (msgs Messages) ClaudePaletteCancel() string {
+	return Catalog.Format(msgs.locale, "claudePaletteCancel", nil)
+}
+
+// ClaudePaletteError says "{field} needs a #RGB or #RRGGBB hex colour."
+// in the language the app shows.
+//
+// Validation error of a custom Claude palette colour field; {field} is the
+// field name.
+func ClaudePaletteError(field string) string { return In(i18n.Locale()).ClaudePaletteError(field) }
+
+// ClaudePaletteError says "{field} needs a #RGB or #RRGGBB hex colour."
+// in the language of msgs.
+//
+// Validation error of a custom Claude palette colour field; {field} is the
+// field name.
+func (msgs Messages) ClaudePaletteError(field string) string {
+	return Catalog.Format(msgs.locale, "claudePaletteError", map[string]any{"field": field})
+}
+
+// ClaudePaletteInvalid says "The palette needs an id, a name and valid hex colours."
+// in the language the app shows.
+//
+// Error shown when a custom Claude palette cannot be stored.
+func ClaudePaletteInvalid() string { return In(i18n.Locale()).ClaudePaletteInvalid() }
+
+// ClaudePaletteInvalid says "The palette needs an id, a name and valid hex colours."
+// in the language of msgs.
+//
+// Error shown when a custom Claude palette cannot be stored.
+func (msgs Messages) ClaudePaletteInvalid() string {
+	return Catalog.Format(msgs.locale, "claudePaletteInvalid", nil)
+}
+
+// ClaudePaletteCustomName says "Custom palette {number}"
+// in the language the app shows.
+//
+// Default name of a new custom Claude palette; {number} is its position.
+func ClaudePaletteCustomName(number string) string {
+	return In(i18n.Locale()).ClaudePaletteCustomName(number)
+}
+
+// ClaudePaletteCustomName says "Custom palette {number}"
+// in the language of msgs.
+//
+// Default name of a new custom Claude palette; {number} is its position.
+func (msgs Messages) ClaudePaletteCustomName(number string) string {
+	return Catalog.Format(msgs.locale, "claudePaletteCustomName", map[string]any{"number": number})
+}
+
+// ClaudePaletteBuiltInBadge says "built-in"
+// in the language the app shows.
+//
+// Badge marking a built-in Claude palette chip.
+func ClaudePaletteBuiltInBadge() string { return In(i18n.Locale()).ClaudePaletteBuiltInBadge() }
+
+// ClaudePaletteBuiltInBadge says "built-in"
+// in the language of msgs.
+//
+// Badge marking a built-in Claude palette chip.
+func (msgs Messages) ClaudePaletteBuiltInBadge() string {
+	return Catalog.Format(msgs.locale, "claudePaletteBuiltInBadge", nil)
+}
+
+// ClaudeStatOutput says "out {tokens}"
+// in the language the app shows.
+//
+// Output-token count in the Claude bottom stats row.
+func ClaudeStatOutput(tokens string) string { return In(i18n.Locale()).ClaudeStatOutput(tokens) }
+
+// ClaudeStatOutput says "out {tokens}"
+// in the language of msgs.
+//
+// Output-token count in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatOutput(tokens string) string {
+	return Catalog.Format(msgs.locale, "claudeStatOutput", map[string]any{"tokens": tokens})
+}
+
+// ClaudeStatElapsed says "elapsed {duration}"
+// in the language the app shows.
+//
+// Elapsed-time entry in the Claude bottom stats row.
+func ClaudeStatElapsed(duration string) string { return In(i18n.Locale()).ClaudeStatElapsed(duration) }
+
+// ClaudeStatElapsed says "elapsed {duration}"
+// in the language of msgs.
+//
+// Elapsed-time entry in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatElapsed(duration string) string {
+	return Catalog.Format(msgs.locale, "claudeStatElapsed", map[string]any{"duration": duration})
+}
+
+// ClaudeStatCache says "cache {read}/{write}"
+// in the language the app shows.
+//
+// Cache read/write token counts in the Claude bottom stats row.
+func ClaudeStatCache(read string, write string) string {
+	return In(i18n.Locale()).ClaudeStatCache(read, write)
+}
+
+// ClaudeStatCache says "cache {read}/{write}"
+// in the language of msgs.
+//
+// Cache read/write token counts in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatCache(read string, write string) string {
+	return Catalog.Format(msgs.locale, "claudeStatCache", map[string]any{"read": read, "write": write})
+}
+
+// ClaudeHomeSessionUnknown says "Untitled session"
+// in the language the app shows.
+//
+// Placeholder for a session with no identifiable title.
+func ClaudeHomeSessionUnknown() string { return In(i18n.Locale()).ClaudeHomeSessionUnknown() }
+
+// ClaudeHomeSessionUnknown says "Untitled session"
+// in the language of msgs.
+//
+// Placeholder for a session with no identifiable title.
+func (msgs Messages) ClaudeHomeSessionUnknown() string {
+	return Catalog.Format(msgs.locale, "claudeHomeSessionUnknown", nil)
+}
+
+// NoticeClaudeCompactFailed says "Could not start compaction."
+// in the language the app shows.
+//
+// Notice shown when the Claude preset's compact request fails.
+func NoticeClaudeCompactFailed() string { return In(i18n.Locale()).NoticeClaudeCompactFailed() }
+
+// NoticeClaudeCompactFailed says "Could not start compaction."
+// in the language of msgs.
+//
+// Notice shown when the Claude preset's compact request fails.
+func (msgs Messages) NoticeClaudeCompactFailed() string {
+	return Catalog.Format(msgs.locale, "noticeClaudeCompactFailed", nil)
+}
+
+// ClaudeCountActiveDays says "{count, plural, one {# day} other {# days}}"
+// in the language the app shows.
+//
+// Active-day count value in the Claude Studio workspace card.
+func ClaudeCountActiveDays(count int) string { return In(i18n.Locale()).ClaudeCountActiveDays(count) }
+
+// ClaudeCountActiveDays says "{count, plural, one {# day} other {# days}}"
+// in the language of msgs.
+//
+// Active-day count value in the Claude Studio workspace card.
+func (msgs Messages) ClaudeCountActiveDays(count int) string {
+	return Catalog.Format(msgs.locale, "claudeCountActiveDays", map[string]any{"count": count})
+}
+
+// ClaudeStatsDetailTitle says "Session details"
+// in the language the app shows.
+//
+// Header of the in-place stats detail popover.
+func ClaudeStatsDetailTitle() string { return In(i18n.Locale()).ClaudeStatsDetailTitle() }
+
+// ClaudeStatsDetailTitle says "Session details"
+// in the language of msgs.
+//
+// Header of the in-place stats detail popover.
+func (msgs Messages) ClaudeStatsDetailTitle() string {
+	return Catalog.Format(msgs.locale, "claudeStatsDetailTitle", nil)
+}
+
+// ClaudeUsageTitle says "Session usage"
+// in the language the app shows.
+//
+// Header of the usage overview card in Studio home.
+func ClaudeUsageTitle() string { return In(i18n.Locale()).ClaudeUsageTitle() }
+
+// ClaudeUsageTitle says "Session usage"
+// in the language of msgs.
+//
+// Header of the usage overview card in Studio home.
+func (msgs Messages) ClaudeUsageTitle() string {
+	return Catalog.Format(msgs.locale, "claudeUsageTitle", nil)
+}
+
+// ClaudeStatsCloseHint says "Click outside to close"
+// in the language the app shows.
+//
+// Dismiss hint at the bottom of the stats popover.
+func ClaudeStatsCloseHint() string { return In(i18n.Locale()).ClaudeStatsCloseHint() }
+
+// ClaudeStatsCloseHint says "Click outside to close"
+// in the language of msgs.
+//
+// Dismiss hint at the bottom of the stats popover.
+func (msgs Messages) ClaudeStatsCloseHint() string {
+	return Catalog.Format(msgs.locale, "claudeStatsCloseHint", nil)
+}
+
+// ClaudeProcessColumn says "Column"
+// in the language the app shows.
+//
+// Radio option: columnar process display.
+func ClaudeProcessColumn() string { return In(i18n.Locale()).ClaudeProcessColumn() }
+
+// ClaudeProcessColumn says "Column"
+// in the language of msgs.
+//
+// Radio option: columnar process display.
+func (msgs Messages) ClaudeProcessColumn() string {
+	return Catalog.Format(msgs.locale, "claudeProcessColumn", nil)
+}
+
+// ClaudeMascotToggle says "Show mascot"
+// in the language the app shows.
+//
+// Toggle in the Claude settings popover controlling the Pi pixel mascot
+// visibility.
+func ClaudeMascotToggle() string { return In(i18n.Locale()).ClaudeMascotToggle() }
+
+// ClaudeMascotToggle says "Show mascot"
+// in the language of msgs.
+//
+// Toggle in the Claude settings popover controlling the Pi pixel mascot
+// visibility.
+func (msgs Messages) ClaudeMascotToggle() string {
+	return Catalog.Format(msgs.locale, "claudeMascotToggle", nil)
+}
+
+// ClaudeStatSteps says "{count, plural, one {# step} other {# steps}}"
+// in the language the app shows.
+//
+// Tool-call step count in the Claude bottom stats row.
+func ClaudeStatSteps(count int) string { return In(i18n.Locale()).ClaudeStatSteps(count) }
+
+// ClaudeStatSteps says "{count, plural, one {# step} other {# steps}}"
+// in the language of msgs.
+//
+// Tool-call step count in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatSteps(count int) string {
+	return Catalog.Format(msgs.locale, "claudeStatSteps", map[string]any{"count": count})
+}
+
+// ClaudeSettingsLabel says "Claude settings"
+// in the language the app shows.
+//
+// Accessible label for the Claude contextual settings button.
+func ClaudeSettingsLabel() string { return In(i18n.Locale()).ClaudeSettingsLabel() }
+
+// ClaudeSettingsLabel says "Claude settings"
+// in the language of msgs.
+//
+// Accessible label for the Claude contextual settings button.
+func (msgs Messages) ClaudeSettingsLabel() string {
+	return Catalog.Format(msgs.locale, "claudeSettingsLabel", nil)
+}
+
+// ClaudeCountConversations says "{count, plural, one {# conversation} other {# conversations}}"
+// in the language the app shows.
+//
+// Conversation count value in the Claude Studio workspace card.
+func ClaudeCountConversations(count int) string {
+	return In(i18n.Locale()).ClaudeCountConversations(count)
+}
+
+// ClaudeCountConversations says "{count, plural, one {# conversation} other {# conversations}}"
+// in the language of msgs.
+//
+// Conversation count value in the Claude Studio workspace card.
+func (msgs Messages) ClaudeCountConversations(count int) string {
+	return Catalog.Format(msgs.locale, "claudeCountConversations", map[string]any{"count": count})
+}
+
+// ClaudeUsageUnknown says "No usage data yet."
+// in the language the app shows.
+//
+// Shown in the usage card when there is no data.
+func ClaudeUsageUnknown() string { return In(i18n.Locale()).ClaudeUsageUnknown() }
+
+// ClaudeUsageUnknown says "No usage data yet."
+// in the language of msgs.
+//
+// Shown in the usage card when there is no data.
+func (msgs Messages) ClaudeUsageUnknown() string {
+	return Catalog.Format(msgs.locale, "claudeUsageUnknown", nil)
+}
+
+// ClaudeViewTrajectory says "Trajectory"
+// in the language the app shows.
+//
+// Segment label for the Trajectory view in the Claude preset header.
+func ClaudeViewTrajectory() string { return In(i18n.Locale()).ClaudeViewTrajectory() }
+
+// ClaudeViewTrajectory says "Trajectory"
+// in the language of msgs.
+//
+// Segment label for the Trajectory view in the Claude preset header.
+func (msgs Messages) ClaudeViewTrajectory() string {
+	return Catalog.Format(msgs.locale, "claudeViewTrajectory", nil)
+}
+
+// ClaudeRecentTitle says "Recent sessions"
+// in the language the app shows.
+//
+// Header of the recent sessions list in Studio home.
+func ClaudeRecentTitle() string { return In(i18n.Locale()).ClaudeRecentTitle() }
+
+// ClaudeRecentTitle says "Recent sessions"
+// in the language of msgs.
+//
+// Header of the recent sessions list in Studio home.
+func (msgs Messages) ClaudeRecentTitle() string {
+	return Catalog.Format(msgs.locale, "claudeRecentTitle", nil)
+}
+
+// ClaudeUsageCache says "Cache"
+// in the language the app shows.
+//
+// Label for cache token usage.
+func ClaudeUsageCache() string { return In(i18n.Locale()).ClaudeUsageCache() }
+
+// ClaudeUsageCache says "Cache"
+// in the language of msgs.
+//
+// Label for cache token usage.
+func (msgs Messages) ClaudeUsageCache() string {
+	return Catalog.Format(msgs.locale, "claudeUsageCache", nil)
+}
+
+// ClaudeCompactButton says "Compact context"
+// in the language the app shows.
+//
+// Button to compact the session context in the stats popover.
+func ClaudeCompactButton() string { return In(i18n.Locale()).ClaudeCompactButton() }
+
+// ClaudeCompactButton says "Compact context"
+// in the language of msgs.
+//
+// Button to compact the session context in the stats popover.
+func (msgs Messages) ClaudeCompactButton() string {
+	return Catalog.Format(msgs.locale, "claudeCompactButton", nil)
+}
+
+// ClaudeWorkspaceActiveDays says "Active days"
+// in the language the app shows.
+//
+// Label for the active-day count in the Claude Studio workspace card.
+func ClaudeWorkspaceActiveDays() string { return In(i18n.Locale()).ClaudeWorkspaceActiveDays() }
+
+// ClaudeWorkspaceActiveDays says "Active days"
+// in the language of msgs.
+//
+// Label for the active-day count in the Claude Studio workspace card.
+func (msgs Messages) ClaudeWorkspaceActiveDays() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceActiveDays", nil)
+}
+
+// ClaudeHomeClassic says "Classic"
+// in the language the app shows.
+//
+// Radio option: centered classic home.
+func ClaudeHomeClassic() string { return In(i18n.Locale()).ClaudeHomeClassic() }
+
+// ClaudeHomeClassic says "Classic"
+// in the language of msgs.
+//
+// Radio option: centered classic home.
+func (msgs Messages) ClaudeHomeClassic() string {
+	return Catalog.Format(msgs.locale, "claudeHomeClassic", nil)
+}
+
+// ClaudeHomeStudio says "Studio"
+// in the language the app shows.
+//
+// Radio option: left-aligned studio home with workspace overview.
+func ClaudeHomeStudio() string { return In(i18n.Locale()).ClaudeHomeStudio() }
+
+// ClaudeHomeStudio says "Studio"
+// in the language of msgs.
+//
+// Radio option: left-aligned studio home with workspace overview.
+func (msgs Messages) ClaudeHomeStudio() string {
+	return Catalog.Format(msgs.locale, "claudeHomeStudio", nil)
+}
+
+// ClaudeHomeWelcome says "How can I help you today?"
+// in the language the app shows.
+//
+// Classic home greeting text shown when there is no conversation.
+func ClaudeHomeWelcome() string { return In(i18n.Locale()).ClaudeHomeWelcome() }
+
+// ClaudeHomeWelcome says "How can I help you today?"
+// in the language of msgs.
+//
+// Classic home greeting text shown when there is no conversation.
+func (msgs Messages) ClaudeHomeWelcome() string {
+	return Catalog.Format(msgs.locale, "claudeHomeWelcome", nil)
+}
+
+// ClaudeUsageCost says "Cost"
+// in the language the app shows.
+//
+// Label for session cost.
+func ClaudeUsageCost() string { return In(i18n.Locale()).ClaudeUsageCost() }
+
+// ClaudeUsageCost says "Cost"
+// in the language of msgs.
+//
+// Label for session cost.
+func (msgs Messages) ClaudeUsageCost() string {
+	return Catalog.Format(msgs.locale, "claudeUsageCost", nil)
+}
+
+// ClaudeProcessFlat says "Flat"
+// in the language the app shows.
+//
+// Radio option: flat inline process display.
+func ClaudeProcessFlat() string { return In(i18n.Locale()).ClaudeProcessFlat() }
+
+// ClaudeProcessFlat says "Flat"
+// in the language of msgs.
+//
+// Radio option: flat inline process display.
+func (msgs Messages) ClaudeProcessFlat() string {
+	return Catalog.Format(msgs.locale, "claudeProcessFlat", nil)
+}
+
+// ClaudeHomeHint says "Start a new conversation or open a session from the sidebar."
+// in the language the app shows.
+//
+// Hint text below the classic home greeting.
+func ClaudeHomeHint() string { return In(i18n.Locale()).ClaudeHomeHint() }
+
+// ClaudeHomeHint says "Start a new conversation or open a session from the sidebar."
+// in the language of msgs.
+//
+// Hint text below the classic home greeting.
+func (msgs Messages) ClaudeHomeHint() string {
+	return Catalog.Format(msgs.locale, "claudeHomeHint", nil)
+}
+
+// ClaudeStatSpeed says "{rate} tok/s"
+// in the language the app shows.
+//
+// Current token-per-second rate in the Claude bottom stats row.
+func ClaudeStatSpeed(rate string) string { return In(i18n.Locale()).ClaudeStatSpeed(rate) }
+
+// ClaudeStatSpeed says "{rate} tok/s"
+// in the language of msgs.
+//
+// Current token-per-second rate in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatSpeed(rate string) string {
+	return Catalog.Format(msgs.locale, "claudeStatSpeed", map[string]any{"rate": rate})
+}
+
+// ClaudeWaitingLabel says "Thinking…"
+// in the language the app shows.
+//
+// Short text shown under a live Claude turn before the first token arrives,
+// next to a small pulsing accent dot.
+func ClaudeWaitingLabel() string { return In(i18n.Locale()).ClaudeWaitingLabel() }
+
+// ClaudeWaitingLabel says "Thinking…"
+// in the language of msgs.
+//
+// Short text shown under a live Claude turn before the first token arrives,
+// next to a small pulsing accent dot.
+func (msgs Messages) ClaudeWaitingLabel() string {
+	return Catalog.Format(msgs.locale, "claudeWaitingLabel", nil)
+}
+
+// ClaudeWorkspaceActivityTitle says "This workspace"
+// in the language the app shows.
+//
+// Header of the Claude Studio home card summarising the current workspace.
+func ClaudeWorkspaceActivityTitle() string { return In(i18n.Locale()).ClaudeWorkspaceActivityTitle() }
+
+// ClaudeWorkspaceActivityTitle says "This workspace"
+// in the language of msgs.
+//
+// Header of the Claude Studio home card summarising the current workspace.
+func (msgs Messages) ClaudeWorkspaceActivityTitle() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceActivityTitle", nil)
+}
+
+// ClaudeUsageInput says "Input"
+// in the language the app shows.
+//
+// Label for input token count.
+func ClaudeUsageInput() string { return In(i18n.Locale()).ClaudeUsageInput() }
+
+// ClaudeUsageInput says "Input"
+// in the language of msgs.
+//
+// Label for input token count.
+func (msgs Messages) ClaudeUsageInput() string {
+	return Catalog.Format(msgs.locale, "claudeUsageInput", nil)
+}
+
+// ClaudeWorkspaceSessions says "Sessions"
+// in the language the app shows.
+//
+// Label for the conversation count in the Claude Studio workspace card.
+func ClaudeWorkspaceSessions() string { return In(i18n.Locale()).ClaudeWorkspaceSessions() }
+
+// ClaudeWorkspaceSessions says "Sessions"
+// in the language of msgs.
+//
+// Label for the conversation count in the Claude Studio workspace card.
+func (msgs Messages) ClaudeWorkspaceSessions() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceSessions", nil)
+}
+
+// ClaudeProcessStyleLabel says "Process display"
+// in the language the app shows.
+//
+// Section header in the Claude settings popover for process layout choice.
+func ClaudeProcessStyleLabel() string { return In(i18n.Locale()).ClaudeProcessStyleLabel() }
+
+// ClaudeProcessStyleLabel says "Process display"
+// in the language of msgs.
+//
+// Section header in the Claude settings popover for process layout choice.
+func (msgs Messages) ClaudeProcessStyleLabel() string {
+	return Catalog.Format(msgs.locale, "claudeProcessStyleLabel", nil)
+}
+
+// ErrorPiCompactFailed says "Compaction request failed."
+// in the language the app shows.
+//
+// Error label when the Claude preset's compact request cannot be sent.
+func ErrorPiCompactFailed() string { return In(i18n.Locale()).ErrorPiCompactFailed() }
+
+// ErrorPiCompactFailed says "Compaction request failed."
+// in the language of msgs.
+//
+// Error label when the Claude preset's compact request cannot be sent.
+func (msgs Messages) ErrorPiCompactFailed() string {
+	return Catalog.Format(msgs.locale, "errorPiCompactFailed", nil)
+}
+
+// ClaudeTrajectoryToolUnknown says "tool"
+// in the language the app shows.
+//
+// Placeholder name for an unidentified tool call in trajectory view.
+func ClaudeTrajectoryToolUnknown() string { return In(i18n.Locale()).ClaudeTrajectoryToolUnknown() }
+
+// ClaudeTrajectoryToolUnknown says "tool"
+// in the language of msgs.
+//
+// Placeholder name for an unidentified tool call in trajectory view.
+func (msgs Messages) ClaudeTrajectoryToolUnknown() string {
+	return Catalog.Format(msgs.locale, "claudeTrajectoryToolUnknown", nil)
+}
+
+// ClaudeMascotLabel says "Pi assistant"
+// in the language the app shows.
+//
+// Accessible name for the original Pi pixel mascot drawn on the composer's
+// top edge in the Claude preset.
+func ClaudeMascotLabel() string { return In(i18n.Locale()).ClaudeMascotLabel() }
+
+// ClaudeMascotLabel says "Pi assistant"
+// in the language of msgs.
+//
+// Accessible name for the original Pi pixel mascot drawn on the composer's
+// top edge in the Claude preset.
+func (msgs Messages) ClaudeMascotLabel() string {
+	return Catalog.Format(msgs.locale, "claudeMascotLabel", nil)
+}
+
+// ClaudeStatTurns says "{count, plural, one {# turn} other {# turns}}"
+// in the language the app shows.
+//
+// Turn count in the Claude bottom stats row.
+func ClaudeStatTurns(count int) string { return In(i18n.Locale()).ClaudeStatTurns(count) }
+
+// ClaudeStatTurns says "{count, plural, one {# turn} other {# turns}}"
+// in the language of msgs.
+//
+// Turn count in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatTurns(count int) string {
+	return Catalog.Format(msgs.locale, "claudeStatTurns", map[string]any{"count": count})
+}
+
+// ClaudeTimeJustNow says "just now"
+// in the language the app shows.
+//
+// Relative timestamp for events within the last minute.
+func ClaudeTimeJustNow() string { return In(i18n.Locale()).ClaudeTimeJustNow() }
+
+// ClaudeTimeJustNow says "just now"
+// in the language of msgs.
+//
+// Relative timestamp for events within the last minute.
+func (msgs Messages) ClaudeTimeJustNow() string {
+	return Catalog.Format(msgs.locale, "claudeTimeJustNow", nil)
+}
+
+// ClaudeContextChipTooltip says "Session context usage. Click to view details or compact when available."
+// in the language the app shows.
+//
+// Tooltip on the Claude preset's context capacity chip under the composer.
+func ClaudeContextChipTooltip() string { return In(i18n.Locale()).ClaudeContextChipTooltip() }
+
+// ClaudeContextChipTooltip says "Session context usage. Click to view details or compact when available."
+// in the language of msgs.
+//
+// Tooltip on the Claude preset's context capacity chip under the composer.
+func (msgs Messages) ClaudeContextChipTooltip() string {
+	return Catalog.Format(msgs.locale, "claudeContextChipTooltip", nil)
+}
+
+// ClaudeViewChat says "Chat"
+// in the language the app shows.
+//
+// Segment label for the Chat view in the Claude preset header.
+func ClaudeViewChat() string { return In(i18n.Locale()).ClaudeViewChat() }
+
+// ClaudeViewChat says "Chat"
+// in the language of msgs.
+//
+// Segment label for the Chat view in the Claude preset header.
+func (msgs Messages) ClaudeViewChat() string {
+	return Catalog.Format(msgs.locale, "claudeViewChat", nil)
+}
+
+// ClaudeStatContext says "ctx {context}"
+// in the language the app shows.
+//
+// Context capacity entry in the Claude bottom stats row.
+func ClaudeStatContext(context string) string { return In(i18n.Locale()).ClaudeStatContext(context) }
+
+// ClaudeStatContext says "ctx {context}"
+// in the language of msgs.
+//
+// Context capacity entry in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatContext(context string) string {
+	return Catalog.Format(msgs.locale, "claudeStatContext", map[string]any{"context": context})
+}
+
+// ClaudeSerifToggle says "Serif answer font"
+// in the language the app shows.
+//
+// Toggle in the Claude settings popover controlling the final-answer serif
+// font.
+func ClaudeSerifToggle() string { return In(i18n.Locale()).ClaudeSerifToggle() }
+
+// ClaudeSerifToggle says "Serif answer font"
+// in the language of msgs.
+//
+// Toggle in the Claude settings popover controlling the final-answer serif
+// font.
+func (msgs Messages) ClaudeSerifToggle() string {
+	return Catalog.Format(msgs.locale, "claudeSerifToggle", nil)
+}
+
+// ClaudeHomeStyleLabel says "New conversation home"
+// in the language the app shows.
+//
+// Section header in the Claude settings popover for home style choice.
+func ClaudeHomeStyleLabel() string { return In(i18n.Locale()).ClaudeHomeStyleLabel() }
+
+// ClaudeHomeStyleLabel says "New conversation home"
+// in the language of msgs.
+//
+// Section header in the Claude settings popover for home style choice.
+func (msgs Messages) ClaudeHomeStyleLabel() string {
+	return Catalog.Format(msgs.locale, "claudeHomeStyleLabel", nil)
+}
+
+// ClaudeUsageContext says "Context"
+// in the language the app shows.
+//
+// Label for context usage.
+func ClaudeUsageContext() string { return In(i18n.Locale()).ClaudeUsageContext() }
+
+// ClaudeUsageContext says "Context"
+// in the language of msgs.
+//
+// Label for context usage.
+func (msgs Messages) ClaudeUsageContext() string {
+	return Catalog.Format(msgs.locale, "claudeUsageContext", nil)
+}
+
+// ClaudeUsageOutput says "Output"
+// in the language the app shows.
+//
+// Label for output token count.
+func ClaudeUsageOutput() string { return In(i18n.Locale()).ClaudeUsageOutput() }
+
+// ClaudeUsageOutput says "Output"
+// in the language of msgs.
+//
+// Label for output token count.
+func (msgs Messages) ClaudeUsageOutput() string {
+	return Catalog.Format(msgs.locale, "claudeUsageOutput", nil)
+}
+
+// ClaudeStatInput says "in {tokens}"
+// in the language the app shows.
+//
+// Input-token count in the Claude bottom stats row.
+func ClaudeStatInput(tokens string) string { return In(i18n.Locale()).ClaudeStatInput(tokens) }
+
+// ClaudeStatInput says "in {tokens}"
+// in the language of msgs.
+//
+// Input-token count in the Claude bottom stats row.
+func (msgs Messages) ClaudeStatInput(tokens string) string {
+	return Catalog.Format(msgs.locale, "claudeStatInput", map[string]any{"tokens": tokens})
+}
+
+// ClaudeHomeWorkspaceDefault says "Workspace"
+// in the language the app shows.
+//
+// Default workspace name in the Studio home header.
+func ClaudeHomeWorkspaceDefault() string { return In(i18n.Locale()).ClaudeHomeWorkspaceDefault() }
+
+// ClaudeHomeWorkspaceDefault says "Workspace"
+// in the language of msgs.
+//
+// Default workspace name in the Studio home header.
+func (msgs Messages) ClaudeHomeWorkspaceDefault() string {
+	return Catalog.Format(msgs.locale, "claudeHomeWorkspaceDefault", nil)
+}
+
+// ClaudeWorkspaceSevenDayTitle says "Last 7 days"
+// in the language the app shows.
+//
+// Header of the Claude Studio home seven-day workspace activity strip.
+func ClaudeWorkspaceSevenDayTitle() string { return In(i18n.Locale()).ClaudeWorkspaceSevenDayTitle() }
+
+// ClaudeWorkspaceSevenDayTitle says "Last 7 days"
+// in the language of msgs.
+//
+// Header of the Claude Studio home seven-day workspace activity strip.
+func (msgs Messages) ClaudeWorkspaceSevenDayTitle() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceSevenDayTitle", nil)
+}
+
+// ClaudeWorkspaceSevenDayEmpty says "No activity in the last 7 days."
+// in the language the app shows.
+//
+// Empty state for the Claude Studio home seven-day activity strip when the
+// workspace has no recorded activity.
+func ClaudeWorkspaceSevenDayEmpty() string { return In(i18n.Locale()).ClaudeWorkspaceSevenDayEmpty() }
+
+// ClaudeWorkspaceSevenDayEmpty says "No activity in the last 7 days."
+// in the language of msgs.
+//
+// Empty state for the Claude Studio home seven-day activity strip when the
+// workspace has no recorded activity.
+func (msgs Messages) ClaudeWorkspaceSevenDayEmpty() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceSevenDayEmpty", nil)
+}
+
+// ClaudeWorkspaceSevenDayRounds says "Rounds"
+// in the language the app shows.
+//
+// Label for the total conversation-round count in the Claude Studio
+// seven-day overview.
+func ClaudeWorkspaceSevenDayRounds() string { return In(i18n.Locale()).ClaudeWorkspaceSevenDayRounds() }
+
+// ClaudeWorkspaceSevenDayRounds says "Rounds"
+// in the language of msgs.
+//
+// Label for the total conversation-round count in the Claude Studio
+// seven-day overview.
+func (msgs Messages) ClaudeWorkspaceSevenDayRounds() string {
+	return Catalog.Format(msgs.locale, "claudeWorkspaceSevenDayRounds", nil)
+}
+
+// ClaudeCountRounds says "{count, plural, one {# round} other {# rounds}}"
+// in the language the app shows.
+//
+// Conversation-round count value in the Claude Studio seven-day overview.
+func ClaudeCountRounds(count int) string { return In(i18n.Locale()).ClaudeCountRounds(count) }
+
+// ClaudeCountRounds says "{count, plural, one {# round} other {# rounds}}"
+// in the language of msgs.
+//
+// Conversation-round count value in the Claude Studio seven-day overview.
+func (msgs Messages) ClaudeCountRounds(count int) string {
+	return Catalog.Format(msgs.locale, "claudeCountRounds", map[string]any{"count": count})
+}
+
+// ClaudeUsageCostUnknown says "Unknown"
+// in the language the app shows.
+//
+// Shown where Pi recorded no cost for the workspace window, instead of
+// guessing a price.
+func ClaudeUsageCostUnknown() string { return In(i18n.Locale()).ClaudeUsageCostUnknown() }
+
+// ClaudeUsageCostUnknown says "Unknown"
+// in the language of msgs.
+//
+// Shown where Pi recorded no cost for the workspace window, instead of
+// guessing a price.
+func (msgs Messages) ClaudeUsageCostUnknown() string {
+	return Catalog.Format(msgs.locale, "claudeUsageCostUnknown", nil)
+}
+
+// ClaudeModelSortLabel says "Model order"
+// in the language the app shows.
+//
+// Section header in the Claude settings popover for the model picker order.
+func ClaudeModelSortLabel() string { return In(i18n.Locale()).ClaudeModelSortLabel() }
+
+// ClaudeModelSortLabel says "Model order"
+// in the language of msgs.
+//
+// Section header in the Claude settings popover for the model picker order.
+func (msgs Messages) ClaudeModelSortLabel() string {
+	return Catalog.Format(msgs.locale, "claudeModelSortLabel", nil)
+}
+
+// ClaudeModelSortCatalog says "Catalog"
+// in the language the app shows.
+//
+// Model order option: keep the catalog's own order.
+func ClaudeModelSortCatalog() string { return In(i18n.Locale()).ClaudeModelSortCatalog() }
+
+// ClaudeModelSortCatalog says "Catalog"
+// in the language of msgs.
+//
+// Model order option: keep the catalog's own order.
+func (msgs Messages) ClaudeModelSortCatalog() string {
+	return Catalog.Format(msgs.locale, "claudeModelSortCatalog", nil)
+}
+
+// ClaudeModelSortModel says "Model ID"
+// in the language the app shows.
+//
+// Model order option: sort the picker by model identifier.
+func ClaudeModelSortModel() string { return In(i18n.Locale()).ClaudeModelSortModel() }
+
+// ClaudeModelSortModel says "Model ID"
+// in the language of msgs.
+//
+// Model order option: sort the picker by model identifier.
+func (msgs Messages) ClaudeModelSortModel() string {
+	return Catalog.Format(msgs.locale, "claudeModelSortModel", nil)
+}
+
+// ClaudeModelSortBrand says "Brand"
+// in the language the app shows.
+//
+// Model order option: sort the picker by brand.
+func ClaudeModelSortBrand() string { return In(i18n.Locale()).ClaudeModelSortBrand() }
+
+// ClaudeModelSortBrand says "Brand"
+// in the language of msgs.
+//
+// Model order option: sort the picker by brand.
+func (msgs Messages) ClaudeModelSortBrand() string {
+	return Catalog.Format(msgs.locale, "claudeModelSortBrand", nil)
 }

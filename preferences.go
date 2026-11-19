@@ -16,34 +16,46 @@ import (
 const byopPreferencesVersion = 1
 
 type byopPreferences struct {
-	Version                        int                                   `json:"version"`
-	Theme                          string                                `json:"theme,omitempty"`
-	AppearancePreset               string                                `json:"appearancePreset,omitempty"`
-	Contrast                       string                                `json:"contrast,omitempty"`
-	Motion                         string                                `json:"motion,omitempty"`
-	PanelAnimationMS               int                                   `json:"panelAnimationMs,omitempty"`
-	Wallpaper                      string                                `json:"wallpaper,omitempty"`
-	JAgentWallpaper                string                                `json:"jAgentWallpaper,omitempty"`
-	NavTransparency                int                                   `json:"navTransparency"`
-	GlassBlur                      int                                   `json:"glassBlur"`
-	GlassRefraction                bool                                  `json:"glassRefraction"`
-	UILanguage                     string                                `json:"uiLanguage,omitempty"`
-	PluginThemePluginID            string                                `json:"pluginThemePluginId,omitempty"`
-	PluginThemeResourceID          string                                `json:"pluginThemeResourceId,omitempty"`
-	FollowUpStyle                  string                                `json:"followUpStyle,omitempty"`
-	RunningSendMode                string                                `json:"runningSendMode,omitempty"`
-	NavCollapsed                   bool                                  `json:"navCollapsed,omitempty"`
-	NavExpandedWidth               float32                               `json:"navExpandedWidth,omitempty"`
-	JAgentNavExpandedWidth         float32                               `json:"jAgentNavExpandedWidth,omitempty"`
-	TasksOpen                      bool                                  `json:"tasksOpen,omitempty"`
-	PluginChatOpen                 bool                                  `json:"pluginChatOpen,omitempty"`
-	PluginChatWidth                float32                               `json:"pluginChatWidth,omitempty"`
-	Workspace                      string                                `json:"workspace,omitempty"`
+	Version                int                         `json:"version"`
+	Theme                  string                      `json:"theme,omitempty"`
+	AppearancePreset       string                      `json:"appearancePreset,omitempty"`
+	Contrast               string                      `json:"contrast,omitempty"`
+	Motion                 string                      `json:"motion,omitempty"`
+	PanelAnimationMS       int                         `json:"panelAnimationMs,omitempty"`
+	Wallpaper              string                      `json:"wallpaper,omitempty"`
+	JAgentWallpaper        string                      `json:"jAgentWallpaper,omitempty"`
+	NavTransparency        int                         `json:"navTransparency"`
+	GlassBlur              int                         `json:"glassBlur"`
+	GlassRefraction        bool                        `json:"glassRefraction"`
+	UILanguage             string                      `json:"uiLanguage,omitempty"`
+	PluginThemePluginID    string                      `json:"pluginThemePluginId,omitempty"`
+	PluginThemeResourceID  string                      `json:"pluginThemeResourceId,omitempty"`
+	FollowUpStyle          string                      `json:"followUpStyle,omitempty"`
+	RunningSendMode        string                      `json:"runningSendMode,omitempty"`
+	NavCollapsed           bool                        `json:"navCollapsed,omitempty"`
+	NavExpandedWidth       float32                     `json:"navExpandedWidth,omitempty"`
+	JAgentNavExpandedWidth float32                     `json:"jAgentNavExpandedWidth,omitempty"`
+	TasksOpen              bool                        `json:"tasksOpen,omitempty"`
+	PluginChatOpen         bool                        `json:"pluginChatOpen,omitempty"`
+	PluginChatWidth        float32                     `json:"pluginChatWidth,omitempty"`
+	Workspace              string                      `json:"workspace,omitempty"`
+	ClaudePalette          string                      `json:"claudePalette,omitempty"`
+	ClaudeCustomPalettes   map[string]claudePaletteDef `json:"claudeCustomPalettes,omitempty"`
+	ClaudeWidth            string                      `json:"claudeWidth,omitempty"`
+	// P33: nil keeps the serif default for a new or missing preference; an
+	// explicit sans persists as false so the choice survives restart.
+	ClaudeSerifBody                *bool                                 `json:"claudeSerifBody,omitempty"`
+	ClaudeDisplayName              string                                `json:"claudeDisplayName,omitempty"`
 	LegacyMigrationPromptDismissed bool                                  `json:"legacyMigrationPromptDismissed,omitempty"`
 	LastSessionByWorkspace         map[string]string                     `json:"lastSessionByWorkspace,omitempty"`
 	SessionOrganization            map[string]map[string]sessionOrgEntry `json:"sessionOrganization,omitempty"`
 	Drafts                         map[string]legacyDraft                `json:"drafts,omitempty"`
 	Legacy                         map[string]legacyValue                `json:"legacy,omitempty"`
+	ClaudeChatView                 string                                `json:"claudeChatView,omitempty"`     // "chat" (default) or "trajectory"
+	ClaudeProcessFlat              bool                                  `json:"claudeProcessFlat,omitempty"`  // true = flat process display
+	ClaudeHomeStyle                string                                `json:"claudeHomeStyle,omitempty"`    // "classic" (default) or "studio"
+	ClaudeMascotHidden             bool                                  `json:"claudeMascotHidden,omitempty"` // true = hide the Pi pixel mascot
+	ClaudeModelSort                string                                `json:"claudeModelSort,omitempty"`    // "catalog" (default), "model", or "brand"
 }
 
 type legacyValue struct {
@@ -176,6 +188,27 @@ func normalizeByopPreferences(preferences *byopPreferences) {
 	if preferences.Legacy == nil {
 		preferences.Legacy = make(map[string]legacyValue)
 	}
+	// P33: the Claude Style preset's palette, width, serif and display name
+	// choices fold onto canonical values; a saved palette id that no longer
+	// resolves rolls back inside claudeSelectedPaletteID at read time.
+	if preferences.ClaudeCustomPalettes != nil {
+		custom := make(map[string]claudePaletteDef, len(preferences.ClaudeCustomPalettes))
+		for id, def := range preferences.ClaudeCustomPalettes {
+			custom[id] = normalizeClaudePaletteDef(def)
+		}
+		preferences.ClaudeCustomPalettes = custom
+	}
+	preferences.ClaudeWidth = string(normalizeClaudeWidth(preferences.ClaudeWidth))
+	// P33 Seat B's own choices fold to canonical values too: an unknown chat
+	// view or home style reads as the classic default at read time already,
+	// but persisting keeps the file honest.
+	if preferences.ClaudeChatView != "trajectory" {
+		preferences.ClaudeChatView = "chat"
+	}
+	if preferences.ClaudeHomeStyle != "studio" {
+		preferences.ClaudeHomeStyle = "classic"
+	}
+	preferences.ClaudeModelSort = normalizeClaudeModelSort(preferences.ClaudeModelSort)
 }
 
 // The plugin view's chat panel (P32 §6.5 G) is clamped between these widths;
@@ -238,6 +271,10 @@ func cloneByopPreferences(preferences byopPreferences) byopPreferences {
 	for key, value := range preferences.Legacy {
 		value.Value = cloneRawMessage(value.Value)
 		clone.Legacy[key] = value
+	}
+	clone.ClaudeCustomPalettes = make(map[string]claudePaletteDef, len(preferences.ClaudeCustomPalettes))
+	for id, def := range preferences.ClaudeCustomPalettes {
+		clone.ClaudeCustomPalettes[id] = def
 	}
 	return clone
 }

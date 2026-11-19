@@ -328,8 +328,9 @@ func (s *appState) persistGlassBlurSlider(previous int) {
 }
 
 func (s *appState) glassStatusText() string {
-	if s.boardUIPresetActive() {
-		// P31 §4: BoardUI shows no glass status; the settings page hides the row.
+	if s.boardUIPresetActive() || s.claudePresetActive() {
+		// P31 §4 / P33: these presets show no glass status; the settings page
+		// hides the row and its preview.
 		return ""
 	}
 	if s.jAgentPresetActive() {

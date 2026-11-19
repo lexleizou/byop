@@ -41,8 +41,9 @@ func styleRaisedSurface(element ui.Element, p palette, radius float32) ui.Elemen
 	if p.preset == appearancePresetJAgent {
 		return jAgentGlassSurface(element, p, radius, 14, p.raisedSurface)
 	}
-	if p.preset == appearancePresetBoardUI {
-		// P31 §5: an opaque raised card with BoardUI's subtle shadow.
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
+		// P31 §5; P33: Claude Style is also opaque and low-decoration, so the
+		// raised card takes the same flat-border path.
 		return element.Radius(radius).
 			Border(0.5, p.border).
 			Background(p.raisedSurface).
@@ -57,9 +58,8 @@ func styleComposerSurface(element ui.Element, p palette, radius float32) ui.Elem
 	if p.preset == appearancePresetJAgent {
 		return jAgentGlassSurface(element, p, radius, 14, p.composerSurface)
 	}
-	if p.preset == appearancePresetBoardUI {
-		// P31 §5: the BoardUI composer is an opaque card with the preset
-		// radius the caller passes.
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
+		// P31 §5; P33: Claude Style's composer is an opaque card too.
 		return element.Radius(radius).
 			Border(0.5, p.border).
 			Background(p.composerSurface).
@@ -82,7 +82,7 @@ func stylePopoverOpaque(
 }
 
 func stylePopoverGlass(element ui.Element, p palette, radius float32) ui.Element {
-	if p.preset == appearancePresetBoardUI {
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
 		// P31 §5: BoardUI's popover is opaque, and its shadows are applied
 		// here so popoverShadow never stacks its own stage shadow on top.
 		first, second := ui.RGBA(0, 0, 0, .04), ui.RGBA(0, 0, 0, .02)

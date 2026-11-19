@@ -607,9 +607,7 @@ func (s *appState) piHUDFooterItems() []hudItem {
 			}),
 		})
 	}
-	if branch := strings.TrimSpace(s.hud.branch); branch != "" {
-		items = append(items, hudItem{value: branch, flexible: true})
-	}
+	items = append(items, s.piHUDBranchItem()...)
 	if stats := s.hud.stats; stats != nil && (stats.Cost > 0 || s.hud.usingSubscription) {
 		cost := fmt.Sprintf("$%.3f", stats.Cost)
 		if s.hud.usingSubscription {
@@ -617,10 +615,25 @@ func (s *appState) piHUDFooterItems() []hudItem {
 		}
 		items = append(items, hudItem{value: cost, flexible: true})
 	}
-	// Plugin status items sit beside the Pi extension statuses and share their
-	// visibility: the HUD is the status line of the running session. Each
-	// enabled plugin may hold one item, keyed by plugin id so the order is
-	// stable and a plugin cannot duplicate a slot.
+	items = append(items, s.piHUDPluginStatusItems()...)
+	return items
+}
+
+// piHUDBranchItem returns the git-branch status item, if any. It is one of the
+// session-status signals the Claude preset surfaces beside its own stats row.
+func (s *appState) piHUDBranchItem() []hudItem {
+	if branch := strings.TrimSpace(s.hud.branch); branch != "" {
+		return []hudItem{{value: branch, flexible: true}}
+	}
+	return nil
+}
+
+// piHUDPluginStatusItems returns one status item per visible plugin, keyed by
+// plugin id for a stable order. The HUD is the status line of the running
+// session, so these share its visibility and sit on the right beside any Pi
+// extension statuses.
+func (s *appState) piHUDPluginStatusItems() []hudItem {
+	items := make([]hudItem, 0, len(s.pluginStatusItems))
 	for _, key := range s.pluginStatusItemKeys() {
 		item := s.pluginStatusItems[key]
 		if strings.TrimSpace(item.Text) == "" {
@@ -635,6 +648,18 @@ func (s *appState) piHUDFooterItems() []hudItem {
 		})
 	}
 	return items
+}
+
+// piHUDClaudeFooterItems returns the session-status signals — the git branch and
+// the per-plugin status lines — that the Claude preset appends to its concise
+// stats row (review #2). The stats row already surfaces context, tokens, cache,
+// speed and cost, so only these unique items are added to the Claude footer.
+func (s *appState) piHUDClaudeFooterItems() []hudItem {
+	if !s.piHUDConnected() {
+		return nil
+	}
+	items := s.piHUDBranchItem()
+	return append(items, s.piHUDPluginStatusItems()...)
 }
 
 // pluginStatusItemKeys lists the plugins that currently hold a status item, in

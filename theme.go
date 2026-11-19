@@ -65,6 +65,12 @@ type palette struct {
 	chatFont       float32
 	chatLineHeight float32
 	chatCodeFont   float32
+	// P33: the Claude Style preset's link colour (the palette's readable
+	// accent ink); the serif/sans body choice stays conversation-only and
+	// never feeds t.Font, so control fonts keep the system default. Other
+	// presets leave this at its zero value.
+	linkColor      ui.Color
+	chatFontFamily string
 }
 
 func themePalette(dark bool) palette {
@@ -88,6 +94,9 @@ const (
 	chatFontBoardUI float32 = 15
 	chatLineBoardUI float32 = 1.72
 	chatCodeBoardUI float32 = 14
+	chatFontClaude  float32 = 16
+	chatLineClaude  float32 = 1.55
+	chatCodeClaude  float32 = 14
 )
 
 func themePaletteForAppearance(
@@ -100,6 +109,9 @@ func themePaletteForAppearance(
 	}
 	if preset == appearancePresetBoardUI {
 		return boardUIThemePalette(dark, high, reduceTransparency)
+	}
+	if preset == appearancePresetClaude {
+		return claudeThemePalette(dark, high, reduceTransparency)
 	}
 	colors := runtimeTokens.Color.Light
 	if dark {

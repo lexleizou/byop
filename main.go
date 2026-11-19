@@ -27,7 +27,7 @@ import (
 const (
 	appTitle   = "Build You Own Pi"
 	appShort   = "BYOP"
-	appVersion = "0.25.0"
+	appVersion = "0.26.0"
 )
 
 func appBuildVersion() string {
@@ -541,11 +541,39 @@ type appState struct {
 
 	piSessionsOrgWorkspace string
 	piSessionsGroups       sessionGroups
-	archivedExpanded       bool
-	draggingSessionKey     string
-	draggingSessionClear   bool
-	sessionUndo            *sessionUndoState
-	sessionLaterTimer      *time.Timer
+	// P33: the Claude Style preset's sidebar session search — the query and
+	// the body-match results keyed per query. One async scan per query covers
+	// every listed session; the generation invalidates on query or session
+	// list changes so stale results can never land.
+	sessionSearchQuery      string
+	sessionSearchApplied    string
+	sessionSearchGeneration uint64
+	sessionSearchHits       map[string]map[string]bool
+	sessionSearchScanning   map[string]bool
+	claudeDisplayNameDraft  string
+	claudePaletteDraft      *claudePaletteDraft
+	archivedExpanded        bool
+	draggingSessionKey      string
+	draggingSessionClear    bool
+	sessionUndo             *sessionUndoState
+	sessionLaterTimer       *time.Timer
+	claudeChatView          string // "chat" or "trajectory"
+	claudeTrajectory        bool   // true when trajectory view is active
+	claudeProcessFlat       bool   // true = flat, false = column (default)
+	claudeHomeStyle         string // "classic" or "studio"
+	claudeMascotHidden      bool   // true = hide the Pi pixel mascot
+	claudeModelSort         string // model picker order: "catalog" | "model" | "brand"
+	claudeSettingsOpen      bool   // contextual settings popover visibility
+	claudeStatsPopoverOpen  bool   // in-place stats detail popover
+	// claudeWorkspaceUsage is the immutable seven-day snapshot the Studio home
+	// renders. It is scheduled only while Studio is showing and cached by
+	// workspace/day/session-file signature; nil means not loaded yet.
+	// claudeUsageKey is that cache key, claudeUsageLoading guards a background
+	// scan, and claudeUsageReq is the request generation used to drop stale scans.
+	claudeWorkspaceUsage *claudeWorkspaceUsage
+	claudeUsageKey       string
+	claudeUsageLoading   bool
+	claudeUsageReq       uint64
 }
 
 func newAppState() *appState {
@@ -588,15 +616,23 @@ func newAppState() *appState {
 		pluginRestarting:         make(map[string]bool),
 		// A mention token at the very start of the draft has start 0, so the round guard
 		// needs an explicit "no round yet" sentinel.
-		mentionTokenStart:     -1,
-		pluginViewModels:      make(map[string]pluginViewModel),
-		pluginWebViews:        make(map[string]*pluginWebViewState),
-		pluginBridgeSlots:     make(map[string]chan struct{}),
-		inlineDiagrams:        make(map[string]*inlineDiagram),
-		navTransparencySlider: float64(preferences.NavTransparency),
-		glassBlurSlider:       float64(preferences.GlassBlur),
+		mentionTokenStart:      -1,
+		pluginViewModels:       make(map[string]pluginViewModel),
+		pluginWebViews:         make(map[string]*pluginWebViewState),
+		pluginBridgeSlots:      make(map[string]chan struct{}),
+		inlineDiagrams:         make(map[string]*inlineDiagram),
+		navTransparencySlider:  float64(preferences.NavTransparency),
+		glassBlurSlider:        float64(preferences.GlassBlur),
+		claudeDisplayNameDraft: preferences.ClaudeDisplayName,
+		claudeHomeStyle:        preferences.ClaudeHomeStyle,
+		claudeProcessFlat:      preferences.ClaudeProcessFlat,
+		claudeChatView:         preferences.ClaudeChatView,
+		claudeTrajectory:       preferences.ClaudeChatView == "trajectory",
+		claudeMascotHidden:     preferences.ClaudeMascotHidden,
+		claudeModelSort:        normalizeClaudeModelSort(preferences.ClaudeModelSort),
 	}
 	s.storeEffectiveLocale(effectiveUILanguage(preferences.UILanguage))
+	s.syncClaudeOptions()
 	if mode, ok := parsePreferenceTheme(os.Getenv("BYOP_THEME")); ok {
 		s.themeMode = mode
 	}
@@ -1161,6 +1197,17 @@ func (s *appState) persistedPreferences() byopPreferences {
 	persisted.SessionOrganization = cloneByopPreferences(current).SessionOrganization
 	persisted.Drafts = cloneByopPreferences(current).Drafts
 	persisted.Legacy = cloneByopPreferences(current).Legacy
+	// P33: the Claude Style preset's own choices ride along with the rest.
+	claudeCurrent := cloneByopPreferences(current)
+	persisted.ClaudePalette = claudeCurrent.ClaudePalette
+	persisted.ClaudeCustomPalettes = claudeCurrent.ClaudeCustomPalettes
+	persisted.ClaudeWidth = string(normalizeClaudeWidth(claudeCurrent.ClaudeWidth))
+	persisted.ClaudeSerifBody = claudeCurrent.ClaudeSerifBody
+	persisted.ClaudeDisplayName = claudeCurrent.ClaudeDisplayName
+	persisted.ClaudeChatView = claudeCurrent.ClaudeChatView
+	persisted.ClaudeProcessFlat = claudeCurrent.ClaudeProcessFlat
+	persisted.ClaudeHomeStyle = claudeCurrent.ClaudeHomeStyle
+	persisted.ClaudeMascotHidden = claudeCurrent.ClaudeMascotHidden
 	return persisted
 }
 
@@ -1180,6 +1227,10 @@ func (s *appState) persistNavigationWidth() error {
 	return s.persistPreferencePatch(func(preferences *byopPreferences) {
 		if s.jAgentPresetActive() {
 			preferences.JAgentNavExpandedWidth = normalizeJAgentNavExpandedWidth(s.jAgentNavWidth)
+			return
+		}
+		if s.claudePresetActive() {
+			preferences.NavExpandedWidth = normalizeClaudeNavExpandedWidth(s.navWidth)
 			return
 		}
 		preferences.NavExpandedWidth = normalizeNavExpandedWidth(s.navWidth)
@@ -1640,9 +1691,11 @@ func (s *appState) refreshPiSessions() {
 			s.sessionLaterTimer = nil
 		}
 		s.piSessions = nil
+		s.resetClaudeWorkspaceUsage()
 		s.piSessionsExpanded = false
 		s.piSessionsOrgWorkspace = ""
 		s.piSessionsGroups = sessionGroups{}
+		s.claudeSessionSearchInvalidate()
 		return
 	}
 	refresh := s.piSessionsRefresh.Add(1)
@@ -1666,9 +1719,19 @@ func (s *appState) refreshPiSessions() {
 				return
 			}
 			if err == nil {
+				sessionsChanged := claudeSessionsChanged(s.piSessions, sessions)
 				s.piSessions = sessions
 				s.refreshSessionOrganization(time.Now())
 				s.startSessionOrganizationTimer()
+				// P33: a changed session list invalidates the sidebar search so
+				// the next frame rescans for the live query.
+				if sessionsChanged {
+					s.claudeSessionSearchInvalidate()
+					s.invalidateUI()
+				}
+				// The usage snapshot is refreshed separately, and only while
+				// Studio shows; unchanged files keep the cached snapshot.
+				s.requestClaudeWorkspaceUsage()
 			}
 		})
 	})
@@ -2868,7 +2931,9 @@ func (s *appState) reconnectPi() {
 	s.resetPiHUDData()
 	s.localSessionTitle = ""
 	s.piSessions = nil
+	s.resetClaudeWorkspaceUsage()
 	s.piSessionsExpanded = false
+	s.claudeSessionSearchInvalidate()
 	s.run = runIdle
 	s.piConnecting = false
 	s.piModel = ""

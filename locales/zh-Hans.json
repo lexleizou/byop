@@ -1575,7 +1575,7 @@
   "@settingsAppearancePresetTitle": {
     "description": "Label for the selectable visual preset."
   },
-  "settingsAppearancePresetDescription": "选择 BYOP 材质体系，或按实测还原的 J Agent 深色外观。",
+  "settingsAppearancePresetDescription": "选择 BYOP 材质体系、实测还原的 J Agent 深色外观、BoardUI，或 Claude Style。",
   "@settingsAppearancePresetDescription": {
     "description": "Description for the selectable visual preset."
   },
@@ -4725,5 +4725,403 @@
   "channelsSaveFailed": "自动保存失败，请检查后手动重试",
   "@channelsSaveFailed": {
     "description": "编辑保存失败的行内错误。"
+  },
+  "settingsAppearancePresetClaude": "Claude Style",
+  "@settingsAppearancePresetClaude": {
+    "description": "The Claude Style visual preset from P33: opaque canvas, terracotta accent, narrow sidebar and right-side user bubble."
+  },
+  "claudeSessionSearchLabel": "搜索会话",
+  "@claudeSessionSearchLabel": {
+    "description": "Accessible label of the Claude Style sidebar session search field."
+  },
+  "claudeSessionSearchPlaceholder": "搜索",
+  "@claudeSessionSearchPlaceholder": {
+    "description": "Placeholder of the Claude Style sidebar session search field."
+  },
+  "claudeSessionSearchResults": "{count} 个匹配",
+  "@claudeSessionSearchResults": {
+    "description": "Counts the sessions the search found; {count} is the number."
+  },
+  "claudeSessionSearchEmpty": "没有会话匹配该搜索。",
+  "claudeSessionSearchScanning": "正在搜索会话正文…",
+  "@claudeSessionSearchScanning": {
+    "description": "Claude Style 搜索正在扫描工作区会话正文时的提示。"
+  },
+  "claudeDisplayNameTitle": "显示名称",
+  "@claudeDisplayNameTitle": {
+    "description": "Claude Style 侧栏显示名称设置标题。"
+  },
+  "claudeDisplayNameDescription": "Claude Style 侧栏显示该名称；留空保留内置 Pi 标识。",
+  "@claudeDisplayNameDescription": {
+    "description": "Claude Style 显示名称设置说明。"
+  },
+  "claudeDisplayNamePlaceholder": "Pi",
+  "@claudeDisplayNamePlaceholder": {
+    "description": "Claude Style 显示名称输入框占位文字。"
+  },
+  "claudeDisplayNameDefault": "BYOP",
+  "@claudeDisplayNameDefault": {
+    "description": "未设置自定义显示名称时 Claude Style 侧栏显示的内置品牌名。"
+  },
+  "claudeWidthTitle": "对话宽度",
+  "@claudeWidthTitle": {
+    "description": "Claude Style 阅读列宽度设置标题。"
+  },
+  "claudeWidthDescription": "紧凑、宽或随窗口自适应。",
+  "@claudeWidthDescription": {
+    "description": "Claude Style 宽度设置说明。"
+  },
+  "claudeWidthCompact": "紧凑",
+  "@claudeWidthCompact": {
+    "description": "固定紧凑阅读列。"
+  },
+  "claudeWidthAdaptive": "自适应",
+  "@claudeWidthAdaptive": {
+    "description": "随窗口伸展到上限的阅读列。"
+  },
+  "claudeWidthWide": "宽",
+  "@claudeWidthWide": {
+    "description": "固定宽阅读列。"
+  },
+  "claudeSerifTitle": "正文字体",
+  "@claudeSerifTitle": {
+    "description": "Claude Style 衬线/无衬线正文设置标题。"
+  },
+  "claudeSerifDescription": "对话正文使用衬线或无衬线字体。",
+  "@claudeSerifDescription": {
+    "description": "Claude Style 正文字体设置说明。"
+  },
+  "claudeSerifSans": "无衬线",
+  "@claudeSerifSans": {
+    "description": "无衬线正文选项。"
+  },
+  "claudeSerifSerif": "衬线",
+  "@claudeSerifSerif": {
+    "description": "衬线正文选项。"
+  },
+  "claudePaletteTitle": "配色",
+  "@claudePaletteTitle": {
+    "description": "Claude Style 配色设置标题。"
+  },
+  "claudePaletteDescription": "六种内置配色；可新建、重命名、编辑与删除自建配色。",
+  "@claudePaletteDescription": {
+    "description": "Claude Style 配色设置说明。"
+  },
+  "claudePaletteNew": "新建配色",
+  "@claudePaletteNew": {
+    "description": "新建自建 Claude 配色的按钮。"
+  },
+  "claudePaletteEdit": "编辑",
+  "@claudePaletteEdit": {
+    "description": "编辑所选自建 Claude 配色的按钮。"
+  },
+  "claudePaletteDelete": "删除",
+  "@claudePaletteDelete": {
+    "description": "删除所选自建 Claude 配色的按钮。"
+  },
+  "claudePaletteCopy": "复制",
+  "@claudePaletteCopy": {
+    "description": "把所选内置 Claude 配色复制为新自建配色的按钮。"
+  },
+  "claudePaletteCopyOf": "{name} 的副本",
+  "@claudePaletteCopyOf": {
+    "description": "复制出的 Claude 配色默认名称；{name} 是来源配色。"
+  },
+  "claudePaletteNameLabel": "名称",
+  "@claudePaletteNameLabel": {
+    "description": "自建 Claude 配色名称字段标签。"
+  },
+  "claudePaletteNamePlaceholder": "自建配色",
+  "@claudePaletteNamePlaceholder": {
+    "description": "自建 Claude 配色名称占位文字。"
+  },
+  "claudePaletteLightCanvas": "亮色画布",
+  "@claudePaletteLightCanvas": {
+    "description": "自建 Claude 配色亮色画布字段标签。"
+  },
+  "claudePaletteLightSurface": "亮色表面",
+  "@claudePaletteLightSurface": {
+    "description": "自建 Claude 配色亮色表面字段标签；留空则直接使用画布。"
+  },
+  "claudePaletteLightText": "亮色正文",
+  "@claudePaletteLightText": {
+    "description": "自建 Claude 配色亮色正文字段标签。"
+  },
+  "claudePaletteLightLink": "亮色链接",
+  "@claudePaletteLightLink": {
+    "description": "自建 Claude 配色亮色链接字段标签。"
+  },
+  "claudePaletteDarkCanvas": "暗色画布",
+  "@claudePaletteDarkCanvas": {
+    "description": "自建 Claude 配色暗色画布字段标签。"
+  },
+  "claudePaletteDarkSurface": "暗色表面",
+  "@claudePaletteDarkSurface": {
+    "description": "自建 Claude 配色暗色表面字段标签；留空则直接使用画布。"
+  },
+  "claudePaletteDarkText": "暗色正文",
+  "@claudePaletteDarkText": {
+    "description": "自建 Claude 配色暗色正文字段标签。"
+  },
+  "claudePaletteDarkLink": "暗色链接",
+  "@claudePaletteDarkLink": {
+    "description": "自建 Claude 配色暗色链接字段标签。"
+  },
+  "claudePaletteAccent": "强调色",
+  "@claudePaletteAccent": {
+    "description": "自建 Claude 配色强调色字段标签。"
+  },
+  "claudePaletteSave": "保存",
+  "@claudePaletteSave": {
+    "description": "保存自建 Claude 配色草稿的按钮。"
+  },
+  "claudePaletteCancel": "取消",
+  "@claudePaletteCancel": {
+    "description": "放弃自建 Claude 配色草稿的按钮。"
+  },
+  "claudePaletteError": "{field} 需要 #RGB 或 #RRGGBB 十六进制颜色。",
+  "@claudePaletteError": {
+    "description": "自建 Claude 配色颜色字段校验错误；{field} 是字段名。"
+  },
+  "claudePaletteInvalid": "配色需要 id、名称和合法的十六进制颜色。",
+  "@claudePaletteInvalid": {
+    "description": "自建 Claude 配色无法存储时的错误。"
+  },
+  "claudePaletteCustomName": "自建配色 {number}",
+  "@claudePaletteCustomName": {
+    "description": "新自建 Claude 配色默认名称；{number} 是序号。"
+  },
+  "claudePaletteBuiltInBadge": "内置",
+  "@claudePaletteBuiltInBadge": {
+    "description": "标记内置 Claude 配色 chip 的徽标。"
+  },
+  "@claudeSessionSearchEmpty": {
+    "description": "Shown when the Claude Style session search finds nothing."
+  },
+  "@claudeSettingsLabel": {
+    "description": "Accessible label for the Claude contextual settings button."
+  },
+  "@claudeStatTurns": {
+    "description": "Turn count in the Claude bottom stats row."
+  },
+  "claudeStatOutput": "输出 {tokens}",
+  "claudeStatElapsed": "用时 {duration}",
+  "claudeStatCache": "缓存 {read}/{write}",
+  "claudeHomeSessionUnknown": "未命名会话",
+  "noticeClaudeCompactFailed": "无法开始压缩。",
+  "@claudeWorkspaceActivityTitle": {
+    "description": "Header of the Claude Studio home card summarising the current workspace."
+  },
+  "@claudeCountActiveDays": {
+    "description": "Active-day count value in the Claude Studio workspace card."
+  },
+  "claudeCountActiveDays": "{count} 天",
+  "claudeStatsDetailTitle": "会话详情",
+  "claudeUsageTitle": "会话用量",
+  "@claudeStatsCloseHint": {
+    "description": "Dismiss hint at the bottom of the stats popover."
+  },
+  "@claudeHomeSessionUnknown": {
+    "description": "Placeholder for a session with no identifiable title."
+  },
+  "claudeStatsCloseHint": "点击外部关闭",
+  "@claudeWorkspaceSessions": {
+    "description": "Label for the conversation count in the Claude Studio workspace card."
+  },
+  "claudeProcessColumn": "分栏",
+  "@claudeUsageCache": {
+    "description": "Label for cache token usage."
+  },
+  "@claudeContextChipTooltip": {
+    "description": "Tooltip on the Claude preset's context capacity chip under the composer."
+  },
+  "@claudeHomeWelcome": {
+    "description": "Classic home greeting text shown when there is no conversation."
+  },
+  "@claudeStatCache": {
+    "description": "Cache read/write token counts in the Claude bottom stats row."
+  },
+  "@claudeUsageContext": {
+    "description": "Label for context usage."
+  },
+  "@claudeUsageTitle": {
+    "description": "Header of the usage overview card in Studio home."
+  },
+  "@claudeProcessStyleLabel": {
+    "description": "Section header in the Claude settings popover for process layout choice."
+  },
+  "claudeMascotToggle": "显示吉祥物",
+  "claudeStatSteps": "{count} 步",
+  "@claudeHomeClassic": {
+    "description": "Radio option: centered classic home."
+  },
+  "@errorPiCompactFailed": {
+    "description": "Error label when the Claude preset's compact request cannot be sent."
+  },
+  "claudeSettingsLabel": "Claude 设置",
+  "claudeCountConversations": "{count} 个会话",
+  "claudeUsageUnknown": "暂无用量数据。",
+  "@claudeStatSteps": {
+    "description": "Tool-call step count in the Claude bottom stats row."
+  },
+  "claudeViewTrajectory": "轨迹",
+  "claudeRecentTitle": "最近会话",
+  "claudeUsageCache": "缓存",
+  "claudeCompactButton": "压缩上下文",
+  "claudeWorkspaceActiveDays": "活跃天数",
+  "claudeHomeClassic": "经典",
+  "@claudeRecentTitle": {
+    "description": "Header of the recent sessions list in Studio home."
+  },
+  "claudeHomeStudio": "工作室",
+  "@claudeCountConversations": {
+    "description": "Conversation count value in the Claude Studio workspace card."
+  },
+  "@claudeViewChat": {
+    "description": "Segment label for the Chat view in the Claude preset header."
+  },
+  "claudeHomeWelcome": "今天有什么可以帮您？",
+  "@claudeTimeJustNow": {
+    "description": "Relative timestamp for events within the last minute."
+  },
+  "@claudeProcessColumn": {
+    "description": "Radio option: columnar process display."
+  },
+  "claudeUsageCost": "费用",
+  "@claudeHomeStyleLabel": {
+    "description": "Section header in the Claude settings popover for home style choice."
+  },
+  "claudeProcessFlat": "平铺",
+  "claudeHomeHint": "开始新对话，或从侧栏打开一个会话。",
+  "claudeStatSpeed": "{rate} tok/秒",
+  "@claudeTrajectoryToolUnknown": {
+    "description": "Placeholder name for an unidentified tool call in trajectory view."
+  },
+  "claudeWaitingLabel": "思考中…",
+  "@claudeWaitingLabel": {
+    "description": "Short text shown under a live Claude turn before the first token arrives, next to a small pulsing accent dot."
+  },
+  "claudeWorkspaceActivityTitle": "当前工作区",
+  "@noticeClaudeCompactFailed": {
+    "description": "Notice shown when the Claude preset's compact request fails."
+  },
+  "@claudeMascotToggle": {
+    "description": "Toggle in the Claude settings popover controlling the Pi pixel mascot visibility."
+  },
+  "@claudeMascotLabel": {
+    "description": "Accessible name for the original Pi pixel mascot drawn on the composer's top edge in the Claude preset."
+  },
+  "@claudeStatSpeed": {
+    "description": "Current token-per-second rate in the Claude bottom stats row."
+  },
+  "claudeUsageInput": "输入",
+  "claudeWorkspaceSessions": "会话数",
+  "@claudeSerifToggle": {
+    "description": "Toggle in the Claude settings popover controlling the final-answer serif font."
+  },
+  "claudeProcessStyleLabel": "过程显示",
+  "@claudeStatContext": {
+    "description": "Context capacity entry in the Claude bottom stats row."
+  },
+  "@claudeHomeHint": {
+    "description": "Hint text below the classic home greeting."
+  },
+  "@claudeStatInput": {
+    "description": "Input-token count in the Claude bottom stats row."
+  },
+  "@claudeStatOutput": {
+    "description": "Output-token count in the Claude bottom stats row."
+  },
+  "@claudeUsageUnknown": {
+    "description": "Shown in the usage card when there is no data."
+  },
+  "@claudeHomeStudio": {
+    "description": "Radio option: left-aligned studio home with workspace overview."
+  },
+  "errorPiCompactFailed": "压缩请求失败。",
+  "claudeTrajectoryToolUnknown": "工具",
+  "claudeMascotLabel": "Pi 助手",
+  "claudeStatTurns": "{count} 轮",
+  "@claudeHomeWorkspaceDefault": {
+    "description": "Default workspace name in the Studio home header."
+  },
+  "claudeTimeJustNow": "刚刚",
+  "claudeContextChipTooltip": "会话上下文用量。点击可查看详情或执行压缩。",
+  "claudeViewChat": "对话",
+  "claudeStatContext": "上下文 {context}",
+  "@claudeUsageInput": {
+    "description": "Label for input token count."
+  },
+  "claudeSerifToggle": "衬线回答字体",
+  "claudeHomeStyleLabel": "新会话首页",
+  "@claudeCompactButton": {
+    "description": "Button to compact the session context in the stats popover."
+  },
+  "@claudeUsageOutput": {
+    "description": "Label for output token count."
+  },
+  "@claudeWorkspaceActiveDays": {
+    "description": "Label for the active-day count in the Claude Studio workspace card."
+  },
+  "claudeUsageContext": "上下文",
+  "@claudeProcessFlat": {
+    "description": "Radio option: flat inline process display."
+  },
+  "@claudeStatElapsed": {
+    "description": "Elapsed-time entry in the Claude bottom stats row."
+  },
+  "@claudeViewTrajectory": {
+    "description": "Segment label for the Trajectory view in the Claude preset header."
+  },
+  "claudeUsageOutput": "输出",
+  "@claudeStatsDetailTitle": {
+    "description": "Header of the in-place stats detail popover."
+  },
+  "claudeStatInput": "输入 {tokens}",
+  "claudeHomeWorkspaceDefault": "工作区",
+  "@claudeUsageCost": {
+    "description": "Label for session cost."
+  },
+  "claudeWorkspaceSevenDayTitle": "近 7 天",
+  "@claudeWorkspaceSevenDayTitle": {
+    "description": "Header of the Claude Studio home seven-day workspace activity strip."
+  },
+  "claudeWorkspaceSevenDayEmpty": "近 7 天没有活动。",
+  "@claudeWorkspaceSevenDayEmpty": {
+    "description": "Empty state for the Claude Studio home seven-day activity strip when the workspace has no recorded activity."
+  },
+  "claudeWorkspaceSevenDayRounds": "轮次",
+  "@claudeWorkspaceSevenDayRounds": {
+    "description": "Label for the total conversation-round count in the Claude Studio seven-day overview."
+  },
+  "claudeCountRounds": "{count} 轮",
+  "@claudeCountRounds": {
+    "description": "Conversation-round count value in the Claude Studio seven-day overview.",
+    "placeholders": {
+      "count": {
+        "type": "int",
+        "example": "12"
+      }
+    }
+  },
+  "claudeUsageCostUnknown": "未知",
+  "@claudeUsageCostUnknown": {
+    "description": "Shown where Pi recorded no cost for the workspace window, instead of guessing a price."
+  },
+  "claudeModelSortLabel": "模型排序",
+  "@claudeModelSortLabel": {
+    "description": "Section header in the Claude settings popover for the model picker order."
+  },
+  "claudeModelSortCatalog": "目录",
+  "@claudeModelSortCatalog": {
+    "description": "Model order option: keep the catalog's own order."
+  },
+  "claudeModelSortModel": "模型标识",
+  "@claudeModelSortModel": {
+    "description": "Model order option: sort the picker by model identifier."
+  },
+  "claudeModelSortBrand": "品牌",
+  "@claudeModelSortBrand": {
+    "description": "Model order option: sort the picker by brand."
   }
 }

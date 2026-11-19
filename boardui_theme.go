@@ -174,4 +174,6 @@ func defaultEnsureBoardUIFonts() error {
 
 // glassAllowed reports whether a palette may use the product glass and the
 // wallpaper; BoardUI surfaces are opaque (§4).
-func glassAllowed(p palette) bool { return p.preset != appearancePresetBoardUI }
+func glassAllowed(p palette) bool {
+	return p.preset != appearancePresetBoardUI && p.preset != appearancePresetClaude
+}

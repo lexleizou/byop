@@ -26,6 +26,14 @@ func navGlassCard(
 	refraction bool,
 	content func(),
 ) ui.Element {
+	if p.preset == appearancePresetClaude {
+		// P33: the Claude sidebar is an opaque flat panel that meets the
+		// canvas with a hairline — no radius, no shadow, no glass.
+		card := ui.Column(c).FillHeight().FillWidth().MinWidth(0).
+			Border(0.5, p.border).Background(p.surface)
+		card.Children(content)
+		return card
+	}
 	if p.preset == appearancePresetBoardUI {
 		// P31 §5: the BoardUI sidebar card is opaque and skips glassChrome;
 		// the sidebar card shadows come from BoardUI's public token rows.

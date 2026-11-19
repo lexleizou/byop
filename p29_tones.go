@@ -175,7 +175,14 @@ func p29EffectiveBackground(p palette) ui.Color {
 	if p.preset == appearancePresetJAgent && !p.highContrast && !p.reduceTransparency {
 		return compositeOver(p29TurnCardTint, ui.Color{R: 255, G: 255, B: 255, A: 255})
 	}
-	if p.preset == appearancePresetJAgent || p.preset == appearancePresetBoardUI {
+	if p.preset == appearancePresetBoardUI || p.preset == appearancePresetClaude {
+		return p.readingSurface
+	}
+	// BoardUI and Claude already returned readingSurface above, so only the
+	// J Agent opaque fallback reaches this line now; the old BoardUI half of
+	// the condition was dead after the P33 Claude branch was added (finding
+	// #15: clean up, no behaviour change).
+	if p.preset == appearancePresetJAgent {
 		return p.surface
 	}
 	return p.background
